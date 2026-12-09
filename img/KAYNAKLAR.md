@@ -33,10 +33,6 @@ Isı pompası için logosuz, modern bir dış ünite fotoğrafı bulunamadı. Ba
 
 v2'deki tanıtım filmi kareleri (`proje-*.webp`, 340 px'ten büyütülmüş) ve yapay zekâyla üretilmiş önce/sonra örnekleri (`os-*.webp`) v3'te kaldırıldı; git geçmişinde duruyor. Önce/sonra bölümü gerçek fotoğraflar gelirse geri eklenebilir.
 
-## İnternetten gelen görseller (canlıdan önce değişmeli)
+## İnternetten gelen görseller
 
-| Dosya | Ne | Kaynak | Lisans |
-|---|---|---|---|
-| `ref-rteu-su-505.webp` | RTE Üniversitesi Su Ürünleri Fakültesi girişi (tabela görünüyor), 1128×337 afişten kart oranına kırpıldı, büyütülmedi | Doğancan Akçay 11 Kasım 2026'da verdi (`hedefisi/kaynak/doğancan_11kas/dsc_0848_cropped-03022016170620.jpg`, internetten; büyük ihtimalle üniversitenin kendi sitesi) | Bilinmiyor. Önizleme için kullanıldı; alan adına çıkmadan önce Hedef Isı'nın kendi fotoğrafı ya da üniversitenin izni gerekir. |
-
-Aynı klasördeki `su2.jpg` (fakülte içi, lobi) ve `unnamed.webp` (bina cephesi, 382×510, altta araç kaputu) kullanılmadı: kartta tek görsel var, cephe fotoğrafı kart boyu için fazla küçük.
+Yok. Önizlemede Su Ürünleri kartında internetten alınmış, lisansı bilinmeyen bir fotoğraf (`ref-rteu-su-505.webp`) vardı; 9 Aralık 2026'da canlıya çıkmadan kaldırıldı. Kart artık kataloğun kendisi gibi RTE Üniversitesi fotoğrafını (`ref-rteu-*`) kullanıyor. Hedef Isı'nın kendi fotoğrafı gelince değiştirilir.
