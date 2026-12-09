@@ -72,7 +72,7 @@ table { border-collapse: collapse; }
 
 /* ---------- yazı ---------- */
 .h2, .h3, .slide__title, .rail__title, .result__num, .fact--year dd, .footer__phone {
-  font-family: var(--font-display); font-weight: 800; font-stretch: 62%; letter-spacing: -0.01em; line-height: 0.9; text-transform: uppercase; text-wrap: balance;
+  font-family: var(--font-display); font-weight: 800; font-stretch: 62%; letter-spacing: -0.01em; word-spacing: 0.08em; line-height: 0.9; text-transform: uppercase; text-wrap: balance;
 }
 .h2 { font-size: var(--step-head); }
 .h3 { font-size: var(--step-title); line-height: 0.95; }
@@ -441,7 +441,7 @@ html:not(.js) .hero__controls { display: none; }
 
 /* ---------- iletişim: sahil fotoğrafının üstünde tek kart ---------- */
 .contact { position: relative; background: var(--stone); }
-.contact__photo { width: 100%; height: 72vw; min-height: 16rem; max-height: 60svh; object-fit: cover; object-position: 30% 100%; }
+.contact__photo { width: 100%; height: 72vw; min-height: 16rem; max-height: 60svh; object-fit: cover; object-position: 12% 100%; }
 .contact__inner { position: relative; margin-top: -5rem; padding-bottom: clamp(2rem, 6vw, 4rem); }
 .contact__card { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--bg); }
 .contact__list { display: grid; gap: 1.25rem; }
@@ -453,13 +453,13 @@ html:not(.js) .hero__controls { display: none; }
 .contact__map .icon { width: 1rem; height: 1rem; }
 @media (min-width: 48em) {
   .contact { display: grid; min-height: min(86svh, 50rem); background: var(--ink); }
-  .contact__photo { position: absolute; inset: 0; height: 100%; min-height: 0; max-height: none; object-position: 50% 78%; }
+  .contact__photo { position: absolute; inset: 0; height: 100%; min-height: 0; max-height: none; object-position: 22% 100%; }
   .contact__inner { display: flex; justify-content: flex-end; align-items: flex-start; margin-top: 0; padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
   .contact__card { width: min(31rem, 100%); }
 }
 
-/* ---------- alt bilgi: turuncu alan, başlık yerine telefon ---------- */
-.footer { background: var(--accent); color: var(--ink); }
+/* ---------- alt bilgi: koyu alan, başlık yerine telefon ---------- */
+.footer { background: var(--ink); color: var(--on-dark); }
 .footer__inner { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(3rem, 7vw, 5.5rem); padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem); }
 .footer__top { row-gap: 2rem; align-items: start; }
 .footer__top > * { grid-column: 1 / -1; }
@@ -470,8 +470,8 @@ html:not(.js) .hero__controls { display: none; }
 .footer__up { gap: 0.4rem; font-weight: 600; text-decoration-color: currentColor; white-space: nowrap; }
 .footer__up .icon { transform: rotate(180deg); }
 .footer__phone { display: inline-flex; align-items: center; gap: 0.12em; max-width: 100%; font-size: var(--step-display); line-height: 0.82; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.footer__phone .icon { width: 0.62em; height: 0.62em; stroke-width: 2.4; }
-.footer__meta { row-gap: 0.75rem; font-size: var(--step-small); }
+.footer__phone .icon { width: 0.62em; height: 0.62em; stroke-width: 2.4; color: var(--accent); }
+.footer__meta { row-gap: 0.75rem; font-size: var(--step-small); color: var(--on-dark-muted); }
 .footer__meta > * { grid-column: 1 / -1; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .footer__meta a { text-decoration-color: currentColor; }
