@@ -66,10 +66,6 @@ table { border-collapse: collapse; }
 .skip { position: absolute; left: -999px; top: 0.75rem; z-index: 100; padding: 0.75rem 1rem; background: var(--ink); color: #fff; font-weight: 600; }
 .skip:focus { left: 0.75rem; }
 
-.only-sm { display: inline; }
-.only-md { display: none; }
-@media (min-width: 48em) { .only-sm { display: none; } .only-md { display: inline; } }
-
 /* ---------- yazı ---------- */
 .h2, .h3, .slide__title, .rail__title, .result__num, .facts__cell dd, .contact__phone {
   font-family: var(--font-display); font-weight: 800; font-stretch: 62%; letter-spacing: -0.01em; word-spacing: 0.08em; line-height: 0.9; text-transform: uppercase; text-wrap: balance;
@@ -111,6 +107,8 @@ table { border-collapse: collapse; }
 .topbar__mail { display: none; margin-left: auto; min-height: 2.5rem; }
 @media (min-width: 64em) { .topbar__mail { display: inline-flex; } }
 @media (hover: hover) { a.topbar__item:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; } }
+/* telefonda üst şerit görünmez (arama düğmesi üst bilgide); öğe sayfa başı çapası olarak yerinde kalır */
+@media (max-width: 47.99em) { .topbar { height: 0; overflow: hidden; visibility: hidden; } }
 
 /* ---------- üst bilgi ve menü ---------- */
 .header { position: sticky; top: 0; z-index: 30; background: var(--bg); transition: box-shadow 0.3s ease; }
@@ -189,7 +187,7 @@ table { border-collapse: collapse; }
 }
 
 /* ---------- ana ekran: beş hizmet slaytı ----------
-   Telefon: fotoğraf ekranın yarısını doldurur, başlık fotoğrafın alt kenarına oturur, yazı ve düğmeler altında.
+   Telefon: fotoğraf ekranın yarısını doldurur; başlık ve altında fotoğrafın adı fotoğrafın alt kenarına oturur, yazı ve düğmeler altında.
    Geniş ekran: fotoğraf alanı doldurur, yazı alt kenarda durur.
    Slaytlar tek hücrede üst üste durur; en uzun slayt yüksekliği belirler, geçişte hiçbir şey zıplamaz. */
 .hero { position: relative; background: var(--ink); color: #fff; }
@@ -197,7 +195,7 @@ table { border-collapse: collapse; }
 .slide { --media-h: clamp(17rem, 100vh - 27rem, 30rem); --media-h: clamp(17rem, 100svh - 27rem, 30rem); grid-area: 1 / 1; display: grid; grid-template-rows: var(--media-h) 1fr; min-width: 0; }
 .js .slide { opacity: 0; visibility: hidden; transition: opacity 1.6s var(--ease-soft), visibility 0s linear 1.6s; }
 .js .slide.is-active { opacity: 1; visibility: visible; transition: opacity 1.6s var(--ease-soft), visibility 0s; }
-.slide__media { --sa: 0.94; --sb: 0.6; --sbp: 26%; --sc: 0; --scp: 58%; --sdp: 58%; --sx: 0; --sy: 0; grid-area: 1 / 1; position: relative; overflow: hidden; background: var(--ink-2); }
+.slide__media { --sa: 0.94; --sb: 0.62; --sbp: 34%; --sc: 0; --scp: 66%; --sdp: 66%; --sx: 0; --sy: 0; grid-area: 1 / 1; position: relative; overflow: hidden; background: var(--ink-2); }
 .slide__media img { width: 100%; height: 100%; object-fit: cover; }
 .slide__media--top img { object-position: 50% 22%; }
 .slide__media--high img { object-position: 50% 30%; }
@@ -207,11 +205,11 @@ table { border-collapse: collapse; }
 .js .hero:not(.is-armed) .slide:not(.is-active) .slide__media img { display: none; }
 .slide__body { grid-area: 1 / 1 / 3 / 2; position: relative; z-index: 1; display: grid; grid-template-rows: var(--media-h) auto 1fr; padding: 0 var(--pad); }
 .slide__body > * { min-width: 0; }
-.slide__title { align-self: end; padding-bottom: 0.9rem; font-size: var(--step-hero); color: #fff; }
+.slide__title { align-self: end; padding-bottom: 2.6rem; font-size: var(--step-hero); color: #fff; }
 .slide__text { margin-top: 0.9rem; max-width: 44rem; font-size: var(--step-body); line-height: 1.4; color: var(--on-dark); }
 .slide__actions { display: flex; flex-wrap: wrap; align-self: end; gap: 0.5rem; padding-top: 1.25rem; }
 .slide__actions .btn { flex: 1 1 auto; padding-inline: 1rem; }
-.slide__cap { grid-area: 1 / 1; z-index: 2; align-self: start; justify-self: start; display: flex; gap: 0.5rem; max-width: 92%; padding: 0.45rem 0.9rem 0.45rem var(--pad); background: rgba(12, 12, 12, 0.8); font-size: var(--step-small); color: #fff; }
+.slide__cap { grid-area: 1 / 1; z-index: 2; align-self: end; justify-self: start; display: flex; gap: 0.5rem; padding: 0 var(--pad) 0.8rem; font-size: var(--step-small); color: #fff; }
 .slide__cap .icon { width: 1rem; height: 1rem; margin-top: 0.15em; color: var(--accent); }
 html:not(.js) .hero__slides { display: block; }
 html:not(.js) .slide + .slide { margin-top: 2rem; }
@@ -246,7 +244,7 @@ html:not(.js) .hero__controls { display: none; }
   .slide__text { min-height: 2.7em; font-size: var(--step-lead); line-height: 1.35; }
   .slide__actions { gap: 0.75rem; margin-top: 1.25rem; padding-top: 0; }
   .slide__actions .btn { flex: none; padding-inline: 1.5rem; }
-  .slide__cap { position: absolute; right: max(var(--pad), calc((100% - var(--max)) / 2)); bottom: 6.75rem; max-width: 20rem; padding: 0; background: none; }
+  .slide__cap { position: absolute; right: max(var(--pad), calc((100% - var(--max)) / 2)); bottom: 6.75rem; max-width: 20rem; padding: 0; }
   .hero__controls { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; padding: 0 var(--pad) 1.5rem; gap: var(--gap); align-items: flex-end; }
   .tabs { gap: var(--gap); }
 }
@@ -256,7 +254,7 @@ html:not(.js) .hero__controls { display: none; }
   .tab__label { display: block; }
 }
 @media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
-  .js .slide__media img { transform: scale(1.07); transition: transform 9s linear; }
+  .js .slide__media img { transform: scale(1.03); transition: transform 9s linear; }
   .js .slide.is-active .slide__media img { transform: scale(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -271,7 +269,7 @@ html:not(.js) .hero__controls { display: none; }
 
 /* ---------- ray: firmanın adı, ne yaptığı, telefon ---------- */
 .rail { background: var(--ink); color: var(--on-dark); }
-.rail__inner { display: flex; flex-direction: column; gap: 1rem; padding-block: 1.5rem 2.25rem; }
+.rail__inner { display: flex; flex-direction: column; gap: 0.75rem 1rem; padding-block: 1.25rem 2.25rem; }
 .rail__title { font-size: var(--step-head); color: #fff; }
 .rail__text { max-width: 46ch; }
 @media (min-width: 48em) {
@@ -320,27 +318,26 @@ html:not(.js) .hero__controls { display: none; }
 .fact dt { font-size: var(--step-small); color: var(--muted); }
 .fact dd { font-weight: 600; line-height: 1.35; }
 @media (min-width: 64em) {
-  .about__photo { grid-column: 1 / span 8; }
-  .about__photo figcaption { position: absolute; top: 0; right: 0; width: min(21rem, 46%); padding: 1.1rem 1.25rem; background: var(--bg); color: var(--ink); }
-  .about__side { grid-column: 9 / -1; }
+  .about__photo { grid-column: 1 / span 6; }
+  .about__side { grid-column: 7 / -1; }
 }
+/* fotoğraf yeterince genişken açıklama üstüne biner */
+@media (min-width: 80em) { .about__photo figcaption { position: absolute; top: 0; right: 0; width: min(21rem, 46%); padding: 1.1rem 1.25rem; background: var(--bg); color: var(--ink); } }
 
-/* ---------- misyon ve vizyon: taş zeminde kısa bant, başlık solda, iki cümle sağda ---------- */
-.mission__grid { row-gap: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
-.mission__grid > * { grid-column: 1 / -1; }
-.mission__text { display: grid; gap: clamp(2rem, 3.5vw, 3rem); align-content: start; }
+/* ---------- misyon ve vizyon: taş zeminde bant; başlık üstte, altında iki sütunda iki cümle ---------- */
+.mission__title { margin-bottom: clamp(1.75rem, 3.6vw, 3.5rem); }
+.mission__cols { row-gap: clamp(2rem, 3.5vw, 3rem); }
+.mission__item { grid-column: 1 / -1; }
 .mission__item .h3 { margin-bottom: 0.75rem; }
-@media (min-width: 64em) {
-  .mission__title { grid-column: 1 / span 5; }
-  .mission__text { grid-column: 7 / -1; }
-}
+@media (min-width: 48em) { .mission__item { grid-column: span 6; } }
 
-/* ---------- hizmetler: beş karo. VRF büyük ve fotoğraflı; diğerleri renk alanı ya da küçük fotoğraf ----------
-   Mavi soğutma, turuncu ısı anlamında: hesaplama bölümündeki iki sonuç kutusuyla aynı dil. */
+/* ---------- hizmetler: beş karo. VRF iki sıra boyunca uzanır: üstte yazı, altta fotoğraf ----------
+   Dolgular taş, mürekkep ve tek mavi (klima, soğutma); yan yana ya da alt alta gelen iki karo aynı dolguyu taşımaz. */
 .bento { row-gap: var(--gap); }
 .tile { grid-column: 1 / -1; display: flex; flex-direction: column; min-width: 0; background: var(--stone); scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 .tile__pic { position: relative; overflow: hidden; background: var(--ink-2); }
 .tile__pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.tile__cap { position: absolute; left: 0; top: 0; padding: 0.45rem 0.9rem; background: rgba(12, 12, 12, 0.8); font-size: var(--step-small); color: #fff; }
 .tile__body { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem, 2.4vw, 2.25rem); }
 .tile__body > p { max-width: 62ch; }
 .tile .h3 { margin-bottom: 1rem; }
@@ -358,30 +355,32 @@ html:not(.js) .hero__controls { display: none; }
 .tile--blue .ticks li::before { background: #fff; }
 .tile--blue .tile__refs, .tile--blue .tile__refs span { color: #fff; }
 .tile--blue .link { text-decoration-color: #fff; }
-.tile--heat { background: var(--accent); color: var(--ink); }
-/* referans satırı olmayan karoda yazı alta oturur, başlıkla arasındaki alan bilerek boş */
-.tile--endustri .tile__body > p { margin-top: auto; }
 @media (min-width: 40em) {
-  .tile--vrf .ticks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  /* VRF karosu: yazı solda, fotoğraf sağda */
+  .tile--vrf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile--vrf .tile__pic img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .tile--mekanik, .tile--hava, .tile--klima, .tile--endustri { grid-column: span 6; }
 }
 @media (min-width: 64em) {
-  .tile--vrf { grid-column: 1 / span 7; grid-row: 1 / span 2; }
-  .tile--vrf .tile__pic { flex: 1 1 18rem; min-height: 18rem; }
-  .tile--vrf .tile__pic img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .tile--vrf { grid-column: 1 / span 7; grid-row: 1 / span 2; display: flex; }
   .tile--vrf .tile__body { flex: none; }
+  .tile--vrf .tile__pic { flex: 1 1 18rem; min-height: 18rem; }
   .tile--mekanik { grid-column: 8 / -1; grid-row: 1; }
   .tile--hava { grid-column: 8 / -1; grid-row: 2; }
-  .tile--klima { grid-column: 1 / span 5; grid-row: 3; }
-  .tile--endustri { grid-column: 6 / -1; grid-row: 3; }
-  .tile--endustri .ticks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  .tile--klima { grid-column: 1 / span 6; grid-row: 3; }
+  .tile--endustri { grid-column: 7 / -1; grid-row: 3; }
+  /* VRF karosunun yazısı Mekanik Tesisat'la, fotoğrafı Havalandırma'yla aynı sırayı paylaşır */
+  @supports (grid-template-rows: subgrid) {
+    .tile--vrf { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+  }
 }
-/* dar karolarda iki sütun ancak geniş ekranda sığar */
+/* alt sıra geniş ekranda 5 + 7: en uzun yazı en geniş karoda */
 @media (min-width: 80em) {
-  .ticks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  .tile--klima { grid-column: 1 / span 5; }
+  .tile--endustri { grid-column: 6 / -1; }
 }
 
-/* ---------- referanslar: mürekkep zemin, eşit olmayan fotoğraf duvarı ---------- */
+/* ---------- referanslar: mürekkep zemin, il haritası, büyük kartlar ve dizin ---------- */
 .refs__intro { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
 /* il haritası: Türkiye dış hattı (Natural Earth, kamu malı), il merkezlerinde proje sayısı */
 .map { min-width: 0; }
@@ -408,40 +407,41 @@ html:not(.js) .hero__controls { display: none; }
   .map__pin--trabzon .map__label { top: 1.75rem; }
   .map__n { display: none; }
 }
-.wall { row-gap: clamp(2.5rem, 4vw, 4rem); }
+/* ilk dört referans büyük kart; kalanlar küçük fotoğraflı dizin: geniş ekranda dört sütun, telefonda satır */
+.wall { row-gap: clamp(1rem, 2.6vw, 2.25rem); }
 .ref { grid-column: 1 / -1; min-width: 0; }
-.ref__pic { height: clamp(14rem, 62vw, 22rem); overflow: hidden; background: var(--ink-2); }
+.ref__pic { overflow: hidden; background: var(--ink-2); }
 .ref__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .ref__pic .fx-right { object-position: 78% 50%; }
 .ref__pic .fx-top { object-position: 50% 6%; }
+.ref--feat .ref__pic { aspect-ratio: 16 / 9; }
+.ref--idx .ref__pic { aspect-ratio: 16 / 9; }
 .ref__name { margin-top: 1rem; font-size: var(--step-lead); font-weight: 600; line-height: 1.2; color: #fff; }
+.ref--idx .ref__name { margin-top: 0.75rem; font-size: var(--step-body); line-height: 1.25; }
 .ref__sub { margin-top: 0.15rem; }
+.ref--idx .ref__sub { font-size: var(--step-small); }
 .ref__meta { margin-top: 0.4rem; font-size: var(--step-small); font-weight: 600; color: #fff; }
 .ref__scope { margin-top: 0.35rem; max-width: 52ch; font-size: var(--step-small); color: var(--on-dark-muted); }
 @media (hover: hover) { .ref:hover .ref__pic img { transform: scale(1.04); } }
-/* telefon: ilk dört referans tam genişlikte, kalanlar küçük fotoğraflı satır */
+/* telefon: ilk iki referans tam genişlikte, kalanlar küçük fotoğraflı satır */
 @media (max-width: 39.99em) {
-  .wall { row-gap: 1.75rem; }
-  .ref:nth-child(-n+4) .ref__pic { height: auto; aspect-ratio: 16 / 9; }
-  .ref:nth-child(n+5) { display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1rem; align-items: start; }
-  .ref:nth-child(n+5) .ref__pic { grid-column: 1; grid-row: 1 / span 4; height: 6rem; }
-  .ref:nth-child(n+5) > :not(.ref__pic) { grid-column: 2; }
-  .ref:nth-child(n+5) .ref__name { margin-top: 0; font-size: var(--step-body); }
+  .ref:nth-child(n+3) { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 0.9rem; align-items: start; }
+  .ref:nth-child(n+3) .ref__pic { grid-column: 1; grid-row: 1 / span 4; width: 5rem; height: 5rem; aspect-ratio: auto; }
+  .ref:nth-child(n+3) > :not(.ref__pic) { grid-column: 2; }
+  .ref:nth-child(n+3) .ref__name { margin-top: 0; font-size: var(--step-body); line-height: 1.25; }
+  .ref:nth-child(n+3) .ref__sub { font-size: var(--step-small); }
 }
 @media (min-width: 40em) and (max-width: 63.99em) {
-  .ref { grid-column: span 6; }
-  .ref__pic { height: clamp(13rem, 30vw, 19rem); }
-  .ref:first-child { grid-column: 1 / -1; }
-  .ref:first-child .ref__pic { height: clamp(18rem, 48vw, 28rem); }
+  .ref--feat { grid-column: span 6; }
+  .ref--idx { grid-column: span 4; }
 }
 @media (min-width: 64em) {
-  .ref { grid-column: span 4; }
-  .ref__pic { height: clamp(13rem, 19vw, 20rem); }
+  .ref--feat .ref__pic { aspect-ratio: auto; }
   .ref--w5 { grid-column: span 5; }
-  .ref--w6 { grid-column: span 6; }
   .ref--w7 { grid-column: span 7; }
-  .ref--mid .ref__pic { height: clamp(16rem, 25vw, 26rem); }
-  .ref--tall .ref__pic { height: clamp(19rem, 31vw, 32rem); }
+  .ref--tall .ref__pic { height: clamp(17rem, 26vw, 27rem); }
+  .ref--mid .ref__pic { height: clamp(13rem, 20vw, 21rem); }
+  .ref--idx { grid-column: span 3; }
 }
 
 /* ---------- hesaplama ---------- */
@@ -500,27 +500,27 @@ html:not(.js) .hero__controls { display: none; }
   .calc__out { grid-column: 7 / -1; }
 }
 
-/* ---------- iletişim ve alt bilgi: tek koyu kapanış alanı; en büyük öğe sabit hat ---------- */
-.contact { padding-bottom: clamp(3rem, 6vw, 5rem); }
+/* ---------- iletişim: başlık ve en büyük öğe (sabit hat) solda, açıklama ve adres sağda. Alt bilgi bir ton açık zeminde ---------- */
 .contact__grid { row-gap: 2.25rem; align-items: start; }
 .contact__grid > * { grid-column: 1 / -1; min-width: 0; }
-.contact__main { display: grid; gap: 1.1rem; justify-items: start; }
+.contact__main { display: grid; justify-items: start; }
+.contact__main .h2 { margin-bottom: clamp(0.9rem, 1.6vw, 1.4rem); }
 .contact__phone { display: inline-flex; align-items: center; gap: 0.14em; max-width: 100%; font-size: var(--step-hero); color: #fff; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color 0.2s ease; }
 .contact__phone .icon { width: 0.62em; height: 0.62em; stroke-width: 3.2; color: var(--accent); }
-.contact__mail { font-size: var(--step-lead); }
-.contact__info { display: grid; gap: 1.1rem; justify-items: start; }
+.contact__mail { margin-top: 1.1rem; font-size: var(--step-lead); }
+.contact__info { display: grid; gap: 1.5rem; justify-items: start; }
 .contact__where { display: grid; gap: 0.35rem; }
 .contact__note { color: var(--on-dark-muted); }
 .contact__map { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
 .contact__map .icon { width: 1rem; height: 1rem; }
 @media (hover: hover) { .contact__phone:hover { color: var(--accent); } }
 @media (min-width: 64em) {
-  .contact__main { grid-column: 1 / span 8; }
-  .contact__info { grid-column: 9 / -1; }
+  .contact__main { grid-column: 1 / span 6; }
+  .contact__info { grid-column: 7 / -1; }
 }
 
-.footer { background: var(--ink); color: var(--on-dark); }
-.footer__inner { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(1rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.footer { background: var(--ink-2); color: var(--on-dark); }
+.footer__inner { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem); }
 .footer__top { row-gap: 2rem; align-items: start; }
 .footer__top > * { grid-column: 1 / -1; }
 .footer__nav--a { grid-column: span 5; }
@@ -533,8 +533,8 @@ html:not(.js) .hero__controls { display: none; }
 .footer__nav a, .footer__meta a, .footer__up { display: inline-flex; align-items: center; min-height: 2rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: transparent; transition: text-decoration-color 0.2s ease; }
 .footer__up { gap: 0.4rem; font-weight: 600; text-decoration-color: currentColor; white-space: nowrap; }
 .footer__up .icon { transform: rotate(180deg); }
-.footer__meta { row-gap: 0.75rem; font-size: var(--step-small); color: var(--on-dark-muted); }
-.footer__meta > * { grid-column: 1 / -1; }
+/* Instagram bağlantısı ve telif satırı aynı satır çizgisinde */
+.footer__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; font-size: var(--step-small); color: var(--on-dark-muted); }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .footer__meta a { text-decoration-color: currentColor; }
 @media (hover: hover) {
@@ -550,8 +550,6 @@ html:not(.js) .hero__controls { display: none; }
   .footer__nav--a { grid-column: 7 / span 2; }
   .footer__nav--b { grid-column: 9 / span 3; }
   .footer__up { grid-column: 12 / -1; justify-self: end; }
-  .footer__links { grid-column: 1 / span 6; }
-  .footer__legal { grid-column: 7 / -1; text-align: right; }
 }
 
 /* ---------- hareket: bölüm parçaları sırayla yerine oturur ----------
