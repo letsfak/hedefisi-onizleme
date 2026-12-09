@@ -18,7 +18,10 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-baslik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-baslik-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-metin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-metin-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script src="js/early.js"></script>
 </head>
@@ -79,151 +82,161 @@
   </header>
 
   <main id="icerik">
-    <h1 class="sr-only">Hedef Isı Mühendislik: Trabzon’da VRF ve klima sistemleri, mekanik tesisat, havalandırma ve endüstriyel tesisat</h1>
-
-    <!-- HERO: five service slides. Vanilla JS in js/site.js; without script the first slide shows. -->
-    <section class="hero" aria-roledescription="carousel" aria-label="Hizmet alanlarımız" data-slider>
+    <!-- Ana ekran: beş hizmet slaytı. Betik js/site.js içinde; betik çalışmazsa slaytlar alt alta görünür. -->
+    <section class="hero on-dark" aria-roledescription="carousel" aria-label="Hizmet alanlarımız" data-slider>
       <div class="hero__slides" aria-live="off" data-slides>
-        <article class="slide is-active" role="group" aria-roledescription="slayt" aria-label="1 / 5: VRF ve Klima Sistemleri" data-slide>
-          <div class="slide__media"><img src="img/hizmet-vrv.webp" width="860" height="860" alt="Bir binanın çatısında sıra sıra VRF dış üniteleri" fetchpriority="high" decoding="async"></div>
+        <div class="slide is-active" role="group" aria-roledescription="slayt" aria-label="1 / 5: VRF ve Klima Sistemleri" data-slide>
+          <div class="slide__media slide__media--top"><img src="img/ref-marriott-1024.webp" srcset="img/ref-marriott-640.webp 640w, img/ref-marriott-1024.webp 1024w" sizes="(max-width: 47.99em) 50vw, 100vw" width="1024" height="739" alt="Trabzon’daki Marriott otel binaları, gün batımında" fetchpriority="high" decoding="async"></div>
           <div class="slide__body">
-            <p class="slide__count"><span>01</span> / 05</p>
             <h2 class="slide__title">VRF ve Klima Sistemleri</h2>
             <p class="slide__text">Otel, ofis ve kamu binaları için her mahalin ayrı kontrol edildiği VRF sistemlerinin temini, montajı ve devreye alınması.</p>
             <div class="slide__actions">
-              <a class="btn btn--primary" href="#hizmet-vrf">Detaylı bilgi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
+              <a class="btn btn--primary" href="#hizmet-vrf">Detaylı bilgi<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--light" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
             </div>
           </div>
-        </article>
-        <article class="slide" role="group" aria-roledescription="slayt" aria-label="2 / 5: Mekanik Tesisat" data-slide>
-          <div class="slide__media"><img src="img/hizmet-yerden.webp" width="860" height="860" alt="Isıtma tesisatında kollektör, vanalar ve debi göstergeleri" loading="lazy" decoding="async"></div>
+          <p class="slide__cap"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Marriott Otel, Trabzon: VRV klima sistemleri</span></p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slayt" aria-label="2 / 5: Mekanik Tesisat" data-slide>
+          <div class="slide__media"><img src="img/ref-holiday-inn-1024.webp" srcset="img/ref-holiday-inn-640.webp 640w, img/ref-holiday-inn-1024.webp 1024w" sizes="(max-width: 47.99em) 50vw, 100vw" width="1024" height="696" alt="Holiday Inn Trabzon binası, gece, ışıklı tabelasıyla" loading="lazy" decoding="async"></div>
           <div class="slide__body">
-            <p class="slide__count"><span>02</span> / 05</p>
             <h2 class="slide__title">Mekanik Tesisat</h2>
             <p class="slide__text">Isıtma, soğutma, sıhhi tesisat, yangın ve doğalgaz tesisatlarını malzeme temininden teste kadar tek elden yürütüyoruz.</p>
             <div class="slide__actions">
-              <a class="btn btn--primary" href="#hizmet-mekanik">Detaylı bilgi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
+              <a class="btn btn--primary" href="#hizmet-mekanik">Detaylı bilgi<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--light" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
             </div>
           </div>
-        </article>
-        <article class="slide" role="group" aria-roledescription="slayt" aria-label="3 / 5: Havalandırma" data-slide>
-          <div class="slide__media"><img src="img/hizmet-tesisat.webp" width="960" height="960" alt="Bir binanın koridor tavanında yalıtımlı havalandırma kanalları" loading="lazy" decoding="async"></div>
+          <p class="slide__cap"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Holiday Inn Trabzon: komple mekanik tesisat</span></p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slayt" aria-label="3 / 5: Havalandırma" data-slide>
+          <div class="slide__media"><img src="img/ref-forum-1024.webp" srcset="img/ref-forum-640.webp 640w, img/ref-forum-1024.webp 1024w" sizes="(max-width: 47.99em) 50vw, 100vw" width="1024" height="633" alt="Forum Trabzon alışveriş merkezinin girişi, akşam ışıklarıyla" loading="lazy" decoding="async"></div>
           <div class="slide__body">
-            <p class="slide__count"><span>03</span> / 05</p>
             <h2 class="slide__title">Havalandırma</h2>
             <p class="slide__text">Otel, okul, alışveriş merkezi ve otoparklar için temiz hava ve egzoz sistemleri, kanal ve santral montajı.</p>
             <div class="slide__actions">
-              <a class="btn btn--primary" href="#hizmet-havalandirma">Detaylı bilgi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
+              <a class="btn btn--primary" href="#hizmet-havalandirma">Detaylı bilgi<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--light" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
             </div>
           </div>
-        </article>
-        <article class="slide" role="group" aria-roledescription="slayt" aria-label="4 / 5: Klima" data-slide>
-          <div class="slide__media"><img src="img/hizmet-klima.webp" width="960" height="960" alt="Duvar tipi klimanın iç ünitesi" loading="lazy" decoding="async"></div>
+          <p class="slide__cap"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Forum AVM Trabzon: havalandırma tesisatı</span></p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slayt" aria-label="4 / 5: Klima" data-slide>
+          <div class="slide__media"><img src="img/ref-teras-3-1024.webp" srcset="img/ref-teras-3-640.webp 640w, img/ref-teras-3-1024.webp 1024w" sizes="(max-width: 47.99em) 50vw, 100vw" width="1024" height="682" alt="Teras 3 konut blokları ve havuzları, havadan" loading="lazy" decoding="async"></div>
           <div class="slide__body">
-            <p class="slide__count"><span>04</span> / 05</p>
             <h2 class="slide__title">Klima</h2>
             <p class="slide__text">Ev, ofis ve mağazalar için mekâna uygun kapasitede seçilen klimaların satışı ve montajı.</p>
             <div class="slide__actions">
-              <a class="btn btn--primary" href="#hizmet-klima">Detaylı bilgi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
+              <a class="btn btn--primary" href="#hizmet-klima">Detaylı bilgi<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--light" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
             </div>
           </div>
-        </article>
-        <article class="slide" role="group" aria-roledescription="slayt" aria-label="5 / 5: Endüstriyel Tesisat" data-slide>
-          <div class="slide__media"><img src="img/hizmet-isipompasi.webp" width="860" height="860" alt="Termometreli, yalıtımlı tesisat boruları" loading="lazy" decoding="async"></div>
+          <p class="slide__cap"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Teras 3 Konutları, Trabzon: klima sistemleri</span></p>
+        </div>
+        <div class="slide" role="group" aria-roledescription="slayt" aria-label="5 / 5: Endüstriyel Tesisat" data-slide>
+          <div class="slide__media"><img src="img/hizmet-endustriyel-1600.webp" srcset="img/hizmet-endustriyel-900.webp 900w, img/hizmet-endustriyel-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="Termometreli, yalıtımlı tesisat boruları" loading="lazy" decoding="async"></div>
           <div class="slide__body">
-            <p class="slide__count"><span>05</span> / 05</p>
             <h2 class="slide__title">Endüstriyel Tesisat</h2>
             <p class="slide__text">Fabrika, depo ve üretim tesisleri için kazan dairesi, proses boru hatları ve endüstriyel havalandırma.</p>
             <div class="slide__actions">
-              <a class="btn btn--primary" href="#hizmet-endustriyel">Detaylı bilgi<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
+              <a class="btn btn--primary" href="#hizmet-endustriyel">Detaylı bilgi<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--light" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
             </div>
           </div>
-        </article>
+          <p class="slide__cap"><span>Temsili görsel: yalıtımlı tesisat boruları</span></p>
+        </div>
       </div>
       <div class="hero__controls" data-controls>
-        <button type="button" class="ctrl" data-toggle aria-label="Otomatik geçişi durdur">
-          <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
-          <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
-        </button>
-        <button type="button" class="ctrl" data-prev aria-label="Önceki slayt"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-        <div class="dots">
-          <button type="button" class="dot" aria-label="1. slayt: VRF ve Klima Sistemleri" aria-current="true" data-dot><span></span></button>
-          <button type="button" class="dot" aria-label="2. slayt: Mekanik Tesisat" data-dot><span></span></button>
-          <button type="button" class="dot" aria-label="3. slayt: Havalandırma" data-dot><span></span></button>
-          <button type="button" class="dot" aria-label="4. slayt: Klima" data-dot><span></span></button>
-          <button type="button" class="dot" aria-label="5. slayt: Endüstriyel Tesisat" data-dot><span></span></button>
+        <div class="ctrls">
+          <button type="button" class="ctrl" data-toggle aria-label="Otomatik geçişi durdur">
+            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <button type="button" class="ctrl" data-prev aria-label="Önceki slayt"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button type="button" class="ctrl" data-next aria-label="Sonraki slayt"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
         </div>
-        <button type="button" class="ctrl" data-next aria-label="Sonraki slayt"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <div class="tabs">
+          <button type="button" class="tab" aria-label="1. slayt: VRF ve Klima Sistemleri" aria-current="true" data-dot><span class="tab__bar"><span></span></span><span class="tab__label" aria-hidden="true">VRF ve Klima Sistemleri</span></button>
+          <button type="button" class="tab" aria-label="2. slayt: Mekanik Tesisat" data-dot><span class="tab__bar"><span></span></span><span class="tab__label" aria-hidden="true">Mekanik Tesisat</span></button>
+          <button type="button" class="tab" aria-label="3. slayt: Havalandırma" data-dot><span class="tab__bar"><span></span></span><span class="tab__label" aria-hidden="true">Havalandırma</span></button>
+          <button type="button" class="tab" aria-label="4. slayt: Klima" data-dot><span class="tab__bar"><span></span></span><span class="tab__label" aria-hidden="true">Klima</span></button>
+          <button type="button" class="tab" aria-label="5. slayt: Endüstriyel Tesisat" data-dot><span class="tab__bar"><span></span></span><span class="tab__label" aria-hidden="true">Endüstriyel Tesisat</span></button>
+        </div>
       </div>
     </section>
 
-    <section class="facts" aria-label="Kısaca Hedef Isı Mühendislik">
-      <div class="container">
-        <ul class="facts__list" role="list">
-          <li class="fact"><p class="fact__label">Kuruluş</p><p class="fact__value">2000, Trabzon</p></li>
-          <li class="fact"><p class="fact__label">Bayilik</p><p class="fact__value">Resmi Daikin bayisi</p></li>
-          <li class="fact"><p class="fact__label">Uzmanlık</p><p class="fact__value">İklimlendirme ve mekanik tesisat</p></li>
-          <li class="fact"><p class="fact__label">Projeler</p><p class="fact__value">Otel, eğitim, kamu, ticari ve konut yapıları</p></li>
-        </ul>
+    <div class="rail on-dark">
+      <div class="container rail__inner">
+        <h1 class="rail__title">Hedef Isı Mühendislik</h1>
+        <p class="rail__text">2000’den bu yana Trabzon’da iklimlendirme ve mekanik tesisat. Resmi Daikin bayisi.</p>
+        <a class="btn btn--primary rail__action" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="sr-only">Telefon: </span>0462 230 15 99</a>
       </div>
-    </section>
+    </div>
 
-    <!-- ABOUT -->
+    <!-- Hakkımızda -->
     <section class="section about" id="hakkimizda" aria-labelledby="about-title">
-      <div class="container about__grid">
-        <div class="about__text">
-          <p class="eyebrow">Kurumsal</p>
-          <h2 class="title" id="about-title">Hakkımızda</h2>
-          <p class="lead">Hedef Isı Mühendislik, 2000 yılında Trabzon’da kuruldu. Isıtma, soğutma, havalandırma ve mekanik tesisat alanında taahhüt ve uygulama hizmeti veriyoruz.</p>
-          <p>Resmi Daikin bayisi olarak VRF ve klima sistemlerinin satışını ve uygulamasını yapıyoruz. Otellerden üniversite yerleşkelerine, kamu binalarından alışveriş merkezlerine ve konut projelerine kadar farklı ölçekteki yapılarda komple mekanik tesisat işlerini üstleniyoruz.</p>
-          <p>Merkezimiz Trabzon Toklu’da, sahil yolu üzerinde, Panagia Otel’in yanındadır. Trabzon’un yanı sıra Rize, İstanbul ve Edirne’de de projeler tamamladık.</p>
+      <div class="container">
+        <div class="section__head grid">
+          <h2 class="h2" id="about-title" data-reveal>Hakkımızda</h2>
+          <p class="lead" data-reveal="2">Hedef Isı Mühendislik, 2000 yılında Trabzon’da kuruldu. Isıtma, soğutma, havalandırma ve mekanik tesisat alanında taahhüt ve uygulama hizmeti veriyoruz.</p>
+          <div class="about__more" data-reveal="3">
+            <p>Resmi Daikin bayisi olarak VRF ve klima sistemlerinin satışını ve uygulamasını yapıyoruz. Otellerden üniversite yerleşkelerine, kamu binalarından alışveriş merkezlerine ve konut projelerine kadar farklı ölçekteki yapılarda komple mekanik tesisat işlerini üstleniyoruz.</p>
+            <p>Merkezimiz Trabzon Toklu’da, sahil yolu üzerinde, Panagia Otel’in yanındadır. Trabzon’un yanı sıra Rize, İstanbul ve Edirne’de de projeler tamamladık.</p>
+          </div>
         </div>
-        <dl class="card about__card">
-          <div class="about__row"><dt>Kuruluş</dt><dd>2000</dd></div>
-          <div class="about__row"><dt>Ticari unvan</dt><dd>Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti.</dd></div>
-          <div class="about__row"><dt>Bayilik</dt><dd>Daikin VRV PRO ve UPG Premium bayisi</dd></div>
-          <div class="about__row"><dt>Merkez</dt><dd>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A, Ortahisar / Trabzon</dd></div>
-          <div class="about__row"><dt>Proje türleri</dt><dd>Oteller, eğitim ve kamu binaları, ticari yapılar, konutlar</dd></div>
-        </dl>
+        <div class="about__tiles grid">
+          <figure class="about__photo" data-reveal>
+            <img src="img/ref-avrasya-yalincak-1024.webp" srcset="img/ref-avrasya-yalincak-640.webp 640w, img/ref-avrasya-yalincak-1024.webp 1024w" sizes="(min-width: 64em) 64vw, 100vw" width="1024" height="676" alt="Avrasya Üniversitesi Yalıncak Yerleşkesi, deniz kıyısında, havadan" loading="lazy" decoding="async">
+            <figcaption>Avrasya Üniversitesi Yalıncak Yerleşkesi, Trabzon. Komple mekanik tesisat, VRV klima, sıhhi tesisat, yangın, havalandırma ve doğalgaz tesisatlarını üstlendik.</figcaption>
+          </figure>
+          <dl class="about__facts" data-reveal="2">
+            <div class="fact fact--year"><dt>Kuruluş, Trabzon</dt><dd>2000</dd></div>
+            <div class="fact"><dt>Ticari unvan</dt><dd>Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti.</dd></div>
+            <div class="fact"><dt>Bayilik</dt><dd>Daikin VRV PRO ve UPG Premium bayisi</dd></div>
+            <div class="fact"><dt>Merkez</dt><dd>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A, Ortahisar / Trabzon</dd></div>
+            <div class="fact"><dt>Proje türleri</dt><dd>Oteller, eğitim ve kamu binaları, ticari yapılar, konutlar</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="section section--alt mission" id="misyon-vizyon" aria-labelledby="mission-title">
-      <div class="container">
-        <p class="eyebrow">Kurumsal</p>
-        <h2 class="title" id="mission-title">Misyon ve Vizyon</h2>
-        <div class="mission__grid">
-          <article class="card mission__card">
-            <h3 class="mission__name">Misyonumuz</h3>
+    <!-- Misyon ve Vizyon -->
+    <section class="section section--stone mission" id="misyon-vizyon" aria-labelledby="mission-title">
+      <div class="container mission__grid grid">
+        <h2 class="h2 mission__title" id="mission-title" data-reveal>Misyon ve Vizyon</h2>
+        <div class="mission__text">
+          <article class="mission__item" data-reveal>
+            <h3 class="h3">Misyonumuz</h3>
             <p>Her yapıya, kullanımına ve ihtiyacına uygun ısıtma, soğutma ve havalandırma sistemini kurmak; doğru ekipmanı seçmek, işi projesine uygun ve özenli işçilikle uygulamak ve söz verdiğimiz zamanda teslim etmek.</p>
           </article>
-          <article class="card mission__card">
-            <h3 class="mission__name">Vizyonumuz</h3>
+          <article class="mission__item" data-reveal="2">
+            <h3 class="h3">Vizyonumuz</h3>
             <p>Karadeniz Bölgesi’nde mekanik tesisat ve iklimlendirme denince akla gelen, işverenlerin uzun yıllar birlikte çalıştığı güvenilir bir mühendislik firması olmak.</p>
           </article>
         </div>
+        <figure class="mission__tall" data-reveal="2">
+          <img src="img/ref-aselia-1024.webp" srcset="img/ref-aselia-640.webp 640w, img/ref-aselia-1024.webp 1024w" sizes="(min-width: 48em) 40vw, 78vw" width="1024" height="746" alt="Aselia Otel binası ve önündeki palmiye" loading="lazy" decoding="async">
+          <figcaption class="cap">Aselia Otel, Trabzon: VRV klima sistemleri</figcaption>
+        </figure>
+        <figure class="mission__small" data-reveal>
+          <img src="img/ref-surmene-bilim-640.webp" srcset="img/ref-surmene-bilim-640.webp 640w, img/ref-surmene-bilim-1024.webp 1024w" sizes="(min-width: 48em) 32vw, 58vw" width="640" height="423" alt="Sürmene Bilim Merkezi’nin girişi" loading="lazy" decoding="async">
+          <figcaption class="cap">Sürmene Bilim Merkezi, Trabzon: komple mekanik tesisat ve VRV klima sistemleri</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- SERVICES: the same five as the slider, each with its own content -->
+    <!-- Hizmetlerimiz: slaytlardaki beş hizmet, her biri kendi içeriğiyle -->
     <section class="section services" id="hizmetlerimiz" aria-labelledby="services-title">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Faaliyet alanlarımız</p>
-          <h2 class="title" id="services-title">Hizmetlerimiz</h2>
-          <p class="section__lead">Konuttan otele, okuldan sanayi tesisine kadar farklı yapılarda ısıtma, soğutma, havalandırma ve tesisat işlerini üstleniyoruz.</p>
+        <div class="section__head grid">
+          <h2 class="h2" id="services-title" data-reveal>Hizmetlerimiz</h2>
+          <p class="lead" data-reveal="2">Konuttan otele, okuldan sanayi tesisine kadar farklı yapılarda ısıtma, soğutma, havalandırma ve tesisat işlerini üstleniyoruz.</p>
         </div>
         <ol class="svc-list" role="list">
-          <li class="svc" id="hizmet-vrf">
-            <figure class="svc__pic"><img src="img/hizmet-vrv.webp" width="860" height="860" alt="" loading="lazy" decoding="async"></figure>
-            <div class="svc__body">
-              <p class="svc__num">01</p>
-              <h3 class="svc__title">VRF ve Klima Sistemleri</h3>
+          <li class="svc grid" id="hizmet-vrf">
+            <figure class="svc__pic" data-reveal><img src="img/hizmet-vrv.webp" width="860" height="860" alt="Bir binanın çatısında sıra sıra VRF dış üniteleri" loading="lazy" decoding="async"></figure>
+            <div class="svc__body" data-reveal="2">
+              <h3 class="h3">VRF ve Klima Sistemleri</h3>
               <p>Oteller, ofisler, okullar ve alışveriş merkezleri gibi çok mahalli yapılarda VRF (VRV) sistemlerini uyguluyoruz. Tek dış ünite grubuna bağlı iç üniteler, her mahalin sıcaklığının ayrı ayrı ayarlanmasını sağlar. Resmi Daikin bayisi olarak cihaz seçimi, montaj ve devreye alma işlerini birlikte yürütüyoruz.</p>
               <ul class="ticks" role="list">
                 <li>Kapasite hesabı ve cihaz seçimi</li>
@@ -234,11 +247,10 @@
               <p class="svc__refs"><span>İlgili referanslar:</span> Marriott Otel, Aselia Otel, Sabırlar İş Merkezi, BYD Showroom, RTE Üniversitesi</p>
             </div>
           </li>
-          <li class="svc" id="hizmet-mekanik">
-            <figure class="svc__pic"><img src="img/hizmet-yerden.webp" width="860" height="860" alt="" loading="lazy" decoding="async"></figure>
-            <div class="svc__body">
-              <p class="svc__num">02</p>
-              <h3 class="svc__title">Mekanik Tesisat</h3>
+          <li class="svc grid" id="hizmet-mekanik">
+            <figure class="svc__pic" data-reveal><img src="img/hizmet-yerden.webp" width="860" height="860" alt="Isıtma tesisatında kollektör, vanalar ve debi göstergeleri" loading="lazy" decoding="async"></figure>
+            <div class="svc__body" data-reveal="2">
+              <h3 class="h3">Mekanik Tesisat</h3>
               <p>Yeni yapılarda ve kapsamlı yenilemelerde ısıtma, soğutma, sıhhi tesisat, yangın, doğalgaz ve havalandırma tesisatlarını tek elden üstleniyoruz. Malzeme temini, şantiyede uygulama ve test aşamalarını aynı ekip yürütür; işveren tek bir muhatapla çalışır.</p>
               <ul class="ticks" role="list">
                 <li>Isıtma ve soğutma tesisatı</li>
@@ -250,11 +262,10 @@
               <p class="svc__refs"><span>İlgili referanslar:</span> Holiday Inn Trabzon, Park Inn by Radisson, Forum AVM Trabzon, Avrasya Üniversitesi, Kayı Trabzon Residence</p>
             </div>
           </li>
-          <li class="svc" id="hizmet-havalandirma">
-            <figure class="svc__pic"><img src="img/hizmet-tesisat.webp" width="960" height="960" alt="" loading="lazy" decoding="async"></figure>
-            <div class="svc__body">
-              <p class="svc__num">03</p>
-              <h3 class="svc__title">Havalandırma</h3>
+          <li class="svc grid" id="hizmet-havalandirma">
+            <figure class="svc__pic" data-reveal><img src="img/hizmet-tesisat.webp" width="960" height="960" alt="Bir binanın koridor tavanında yalıtımlı havalandırma kanalları" loading="lazy" decoding="async"></figure>
+            <div class="svc__body" data-reveal="2">
+              <h3 class="h3">Havalandırma</h3>
               <p>Otel, okul, alışveriş merkezi, otopark ve mutfak gibi hacimlerde temiz hava ihtiyacını karşılayan havalandırma sistemlerini kuruyoruz. Santral ve fan yerleşiminden kanal ve menfez montajına kadar sistemi yapının kullanımına göre uyguluyoruz.</p>
               <ul class="ticks" role="list">
                 <li>Klima santrali ve ısı geri kazanım cihazları</li>
@@ -265,11 +276,10 @@
               <p class="svc__refs"><span>İlgili referanslar:</span> Holiday Inn Trabzon, Forum AVM Trabzon, Sürmene Bilim Merkezi, Akçaabat Spor Lisesi, Teras 3 Konutları</p>
             </div>
           </li>
-          <li class="svc" id="hizmet-klima">
-            <figure class="svc__pic"><img src="img/hizmet-klima.webp" width="960" height="960" alt="" loading="lazy" decoding="async"></figure>
-            <div class="svc__body">
-              <p class="svc__num">04</p>
-              <h3 class="svc__title">Klima</h3>
+          <li class="svc grid" id="hizmet-klima">
+            <figure class="svc__pic" data-reveal><img src="img/hizmet-klima.webp" width="960" height="960" alt="Duvar tipi klimanın iç ünitesi" loading="lazy" decoding="async"></figure>
+            <div class="svc__body" data-reveal="2">
+              <h3 class="h3">Klima</h3>
               <p>Ev, ofis ve mağazalar için duvar tipi, salon tipi, kaset tipi ve multi split klimalar. Odanın büyüklüğüne ve cephesine göre doğru kapasiteyi belirliyor, cihazı yerinde kuruyoruz. Yaklaşık kapasiteyi önceden görmek için <a class="link" href="#hesaplama">BTU hesaplayıcısını</a> kullanabilirsiniz.</p>
               <ul class="ticks" role="list">
                 <li>Kapasite hesabı ve cihaz seçimi</li>
@@ -280,11 +290,10 @@
               <p class="svc__refs"><span>İlgili referanslar:</span> Villa Serander, Vaat Express Güneşli, Teras 3 Konutları</p>
             </div>
           </li>
-          <li class="svc" id="hizmet-endustriyel">
-            <figure class="svc__pic"><img src="img/hizmet-isipompasi.webp" width="860" height="860" alt="" loading="lazy" decoding="async"></figure>
-            <div class="svc__body">
-              <p class="svc__num">05</p>
-              <h3 class="svc__title">Endüstriyel Tesisat</h3>
+          <li class="svc grid" id="hizmet-endustriyel">
+            <figure class="svc__pic" data-reveal><img src="img/hizmet-isipompasi.webp" width="860" height="860" alt="Termometreli, yalıtımlı tesisat boruları" loading="lazy" decoding="async"></figure>
+            <div class="svc__body" data-reveal="2">
+              <h3 class="h3">Endüstriyel Tesisat</h3>
               <p>Fabrika, depo ve üretim tesislerinde işletmenin ihtiyacına göre ısıtma, soğutma ve boru tesisatı uyguluyoruz. Kazan dairesi ve ısı merkezlerinden tesis içi boru hatlarına kadar işi, işletmenin çalışma düzenini aksatmayacak şekilde planlıyoruz.</p>
               <ul class="ticks" role="list">
                 <li>Kazan dairesi ve ısı merkezi tesisatı</li>
@@ -298,113 +307,111 @@
       </div>
     </section>
 
-    <!-- REFERENCES -->
-    <section class="section section--alt refs" id="referanslarimiz" aria-labelledby="refs-title">
+    <!-- Referanslarımız -->
+    <section class="section section--ink refs" id="referanslarimiz" aria-labelledby="refs-title">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Projeler</p>
-          <h2 class="title" id="refs-title">Referanslarımız</h2>
-          <p class="section__lead">Tamamladığımız projelerden bir bölümü: mekanik tesisatını ya da VRF klima sistemini üstlendiğimiz oteller, eğitim ve kamu binaları, ticari yapılar ve konutlar.</p>
+        <div class="section__head grid">
+          <h2 class="h2" id="refs-title" data-reveal>Referanslarımız</h2>
+          <p class="lead" data-reveal="2">Tamamladığımız projelerden bir bölümü: mekanik tesisatını ya da VRF klima sistemini üstlendiğimiz oteller, eğitim ve kamu binaları, ticari yapılar ve konutlar.</p>
         </div>
-        <ul class="ref-grid" role="list">
-          <li class="ref ref--feature">
-            <figure class="ref__pic"><img src="img/ref-holiday-inn-1024.webp" srcset="img/ref-holiday-inn-640.webp 640w, img/ref-holiday-inn-1024.webp 1024w" sizes="(min-width: 64em) 50vw, (min-width: 48em) 92vw, 100vw" width="1024" height="696" alt="Holiday Inn Trabzon binası, gece, ışıklı tabelasıyla" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Holiday Inn Trabzon</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p></div>
+        <ul class="wall grid" role="list">
+          <li class="ref ref--w7 ref--tall" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-holiday-inn-1024.webp" srcset="img/ref-holiday-inn-640.webp 640w, img/ref-holiday-inn-1024.webp 1024w" sizes="(min-width: 64em) 58vw, (min-width: 40em) 48vw, 100vw" width="1024" height="696" alt="Holiday Inn Trabzon binası, gece, ışıklı tabelasıyla" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Holiday Inn Trabzon</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-forum-1024.webp" srcset="img/ref-forum-640.webp 640w, img/ref-forum-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="633" alt="Forum Trabzon alışveriş merkezinin girişi, akşam ışıklarıyla" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Forum AVM Trabzon</h3><p class="ref__meta">Trabzon · AVM</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p></div>
+          <li class="ref ref--w5 ref--tall" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-forum-1024.webp" srcset="img/ref-forum-640.webp 640w, img/ref-forum-1024.webp 1024w" sizes="(min-width: 64em) 42vw, (min-width: 40em) 48vw, 100vw" width="1024" height="633" alt="Forum Trabzon alışveriş merkezinin girişi, akşam ışıklarıyla" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Forum AVM Trabzon</h3><p class="ref__meta">Trabzon · AVM</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-avrasya-erdogan-bayraktar-1024.webp" srcset="img/ref-avrasya-erdogan-bayraktar-640.webp 640w, img/ref-avrasya-erdogan-bayraktar-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="693" alt="Avrasya Üniversitesi Erdoğan Bayraktar Yerleşkesi’nin girişi ve cam cepheli binası" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Erdoğan Bayraktar Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar</p></div>
+          <li class="ref" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-avrasya-erdogan-bayraktar-1024.webp" srcset="img/ref-avrasya-erdogan-bayraktar-640.webp 640w, img/ref-avrasya-erdogan-bayraktar-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="693" alt="Avrasya Üniversitesi Erdoğan Bayraktar Yerleşkesi’nin girişi ve cam cepheli binası" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Erdoğan Bayraktar Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img class="fx-right" src="img/ref-marriott-1024.webp" srcset="img/ref-marriott-640.webp 640w, img/ref-marriott-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="739" alt="Trabzon’daki Marriott otel binaları" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Marriott Otel</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref" data-reveal="2">
+            <figure class="ref__pic"><img class="fx-right" src="img/ref-marriott-1024.webp" srcset="img/ref-marriott-640.webp 640w, img/ref-marriott-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="739" alt="Trabzon’daki Marriott otel binaları" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Marriott Otel</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-park-inn-1024.webp" srcset="img/ref-park-inn-640.webp 640w, img/ref-park-inn-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="681" alt="Park Inn by Radisson otel binası, iki açıdan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Park Inn by Radisson</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p></div>
+          <li class="ref" data-reveal="3">
+            <figure class="ref__pic"><img src="img/ref-park-inn-1024.webp" srcset="img/ref-park-inn-640.webp 640w, img/ref-park-inn-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="681" alt="Park Inn by Radisson otel binası, iki açıdan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Park Inn by Radisson</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-avrasya-yalincak-1024.webp" srcset="img/ref-avrasya-yalincak-640.webp 640w, img/ref-avrasya-yalincak-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="676" alt="Avrasya Üniversitesi Yalıncak Yerleşkesi, deniz kıyısında, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Yalıncak Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p></div>
+          <li class="ref ref--w5 ref--mid" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-avrasya-yalincak-1024.webp" srcset="img/ref-avrasya-yalincak-640.webp 640w, img/ref-avrasya-yalincak-1024.webp 1024w" sizes="(min-width: 64em) 42vw, (min-width: 40em) 48vw, 100vw" width="1024" height="676" alt="Avrasya Üniversitesi Yalıncak Yerleşkesi, deniz kıyısında, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Yalıncak Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-kayi-1024.webp" srcset="img/ref-kayi-640.webp 640w, img/ref-kayi-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="705" alt="Kayı Trabzon Residence blokları ve havuzu, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Kayı Trabzon Residence</h3><p class="ref__meta">Trabzon · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, ısıtma tesisatı, VRV klima tesisatı, sıhhi tesisat, yangın tesisatı, havalandırma tesisatı, doğalgaz tesisatı, havuz sistemleri</p></div>
+          <li class="ref ref--w7 ref--mid" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-kayi-1024.webp" srcset="img/ref-kayi-640.webp 640w, img/ref-kayi-1024.webp 1024w" sizes="(min-width: 64em) 58vw, (min-width: 40em) 48vw, 100vw" width="1024" height="705" alt="Kayı Trabzon Residence blokları ve havuzu, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Kayı Trabzon Residence</h3><p class="ref__meta">Trabzon · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, ısıtma tesisatı, VRV klima tesisatı, sıhhi tesisat, yangın tesisatı, havalandırma tesisatı, doğalgaz tesisatı, havuz sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-surmene-bilim-1024.webp" srcset="img/ref-surmene-bilim-640.webp 640w, img/ref-surmene-bilim-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="676" alt="Sürmene Bilim Merkezi’nin girişi" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Sürmene Bilim Merkezi</h3><p class="ref__sub">Selçuk Bayraktar Bilim Merkezi</p><p class="ref__meta">Trabzon · Kamu</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p></div>
+          <li class="ref" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-surmene-bilim-1024.webp" srcset="img/ref-surmene-bilim-640.webp 640w, img/ref-surmene-bilim-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="676" alt="Sürmene Bilim Merkezi’nin girişi" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Sürmene Bilim Merkezi</h3><p class="ref__sub">Selçuk Bayraktar Bilim Merkezi</p><p class="ref__meta">Trabzon · Kamu</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-aselia-1024.webp" srcset="img/ref-aselia-640.webp 640w, img/ref-aselia-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="746" alt="Aselia Otel binası ve önündeki palmiye" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Aselia Otel</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-aselia-1024.webp" srcset="img/ref-aselia-640.webp 640w, img/ref-aselia-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="746" alt="Aselia Otel binası ve önündeki palmiye" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Aselia Otel</h3><p class="ref__meta">Trabzon · Otel</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-rteu-1024.webp" srcset="img/ref-rteu-640.webp 640w, img/ref-rteu-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="699" alt="Recep Tayyip Erdoğan Üniversitesi binası, Rize" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">RTE Üniversitesi</h3><p class="ref__sub">Kongre ve Kültür Merkezi</p><p class="ref__meta">Rize · Üniversite kampüsü</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref" data-reveal="3">
+            <figure class="ref__pic"><img src="img/ref-rteu-1024.webp" srcset="img/ref-rteu-640.webp 640w, img/ref-rteu-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="699" alt="Recep Tayyip Erdoğan Üniversitesi binası, Rize" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">RTE Üniversitesi</h3><p class="ref__sub">Kongre ve Kültür Merkezi</p><p class="ref__meta">Rize · Üniversite kampüsü</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-avrasya-pelitli-1024.webp" srcset="img/ref-avrasya-pelitli-640.webp 640w, img/ref-avrasya-pelitli-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="751" alt="Avrasya Üniversitesi Pelitli Yerleşkesi binası" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Pelitli Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p></div>
+          <li class="ref ref--w7 ref--mid" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-avrasya-pelitli-1024.webp" srcset="img/ref-avrasya-pelitli-640.webp 640w, img/ref-avrasya-pelitli-1024.webp 1024w" sizes="(min-width: 64em) 58vw, (min-width: 40em) 48vw, 100vw" width="1024" height="751" alt="Avrasya Üniversitesi Pelitli Yerleşkesi binası" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Pelitli Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-cephanelik-1024.webp" srcset="img/ref-cephanelik-640.webp 640w, img/ref-cephanelik-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="820" alt="Cephanelik Otel ve Restaurant, yamaçta, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Cephanelik Otel &amp; Restaurant</h3><p class="ref__meta">Trabzon · Otel ve restoran</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref ref--w5 ref--mid" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-cephanelik-1024.webp" srcset="img/ref-cephanelik-640.webp 640w, img/ref-cephanelik-1024.webp 1024w" sizes="(min-width: 64em) 42vw, (min-width: 40em) 48vw, 100vw" width="1024" height="820" alt="Cephanelik Otel ve Restaurant, yamaçta, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Cephanelik Otel &amp; Restaurant</h3><p class="ref__meta">Trabzon · Otel ve restoran</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-vaat-express-1024.webp" srcset="img/ref-vaat-express-640.webp 640w, img/ref-vaat-express-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="708" alt="Vaat Express Güneşli konut kulesi ve havuzu" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Vaat Express Güneşli</h3><p class="ref__meta">İstanbul · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, multi klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p></div>
+          <li class="ref" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-vaat-express-1024.webp" srcset="img/ref-vaat-express-640.webp 640w, img/ref-vaat-express-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="708" alt="Vaat Express Güneşli konut kulesi ve havuzu" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Vaat Express Güneşli</h3><p class="ref__meta">İstanbul · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, multi klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-akcaabat-spor-lisesi-1024.webp" srcset="img/ref-akcaabat-spor-lisesi-640.webp 640w, img/ref-akcaabat-spor-lisesi-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="750" alt="Akçaabat Spor Lisesi binaları ve stadyumu, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Akçaabat Spor Lisesi</h3><p class="ref__meta">Trabzon · Eğitim yapısı</p><p class="ref__scope">Komple mekanik tesisatlar, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p></div>
+          <li class="ref" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-akcaabat-spor-lisesi-1024.webp" srcset="img/ref-akcaabat-spor-lisesi-640.webp 640w, img/ref-akcaabat-spor-lisesi-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="750" alt="Akçaabat Spor Lisesi binaları ve stadyumu, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Akçaabat Spor Lisesi</h3><p class="ref__meta">Trabzon · Eğitim yapısı</p><p class="ref__scope">Komple mekanik tesisatlar, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, doğalgaz tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-sabirlar-1024.webp" srcset="img/ref-sabirlar-640.webp 640w, img/ref-sabirlar-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="745" alt="Sabırlar İş Merkezi’nin cam cepheli blokları" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Sabırlar İş Merkezi</h3><p class="ref__meta">Trabzon · İş merkezi</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref" data-reveal="3">
+            <figure class="ref__pic"><img src="img/ref-sabirlar-1024.webp" srcset="img/ref-sabirlar-640.webp 640w, img/ref-sabirlar-1024.webp 1024w" sizes="(min-width: 64em) 33vw, (min-width: 40em) 48vw, 100vw" width="1024" height="745" alt="Sabırlar İş Merkezi’nin cam cepheli blokları" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Sabırlar İş Merkezi</h3><p class="ref__meta">Trabzon · İş merkezi</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-avrasya-yomra-1024.webp" srcset="img/ref-avrasya-yomra-640.webp 640w, img/ref-avrasya-yomra-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="677" alt="Avrasya Üniversitesi Yomra Yerleşkesi binaları, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Yomra Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, havuz sistemleri</p></div>
+          <li class="ref ref--w6 ref--mid" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-avrasya-yomra-1024.webp" srcset="img/ref-avrasya-yomra-640.webp 640w, img/ref-avrasya-yomra-1024.webp 1024w" sizes="(min-width: 64em) 50vw, (min-width: 40em) 48vw, 100vw" width="1024" height="677" alt="Avrasya Üniversitesi Yomra Yerleşkesi binaları, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Avrasya Üniversitesi</h3><p class="ref__sub">Yomra Yerleşkesi</p><p class="ref__meta">Trabzon · Üniversite kampüsü</p><p class="ref__scope">Komple mekanik tesisatlar, VRV klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları, havuz sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-kesan-emniyet-1024.webp" srcset="img/ref-kesan-emniyet-640.webp 640w, img/ref-kesan-emniyet-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="752" alt="Keşan İlçe Emniyet Müdürlüğü binası" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Keşan İlçe Emniyet Müdürlüğü Binası</h3><p class="ref__meta">Edirne · Kamu binası</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref ref--w3 ref--mid" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-kesan-emniyet-1024.webp" srcset="img/ref-kesan-emniyet-640.webp 640w, img/ref-kesan-emniyet-1024.webp 1024w" sizes="(min-width: 64em) 25vw, (min-width: 40em) 48vw, 100vw" width="1024" height="752" alt="Keşan İlçe Emniyet Müdürlüğü binası" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Keşan İlçe Emniyet Müdürlüğü Binası</h3><p class="ref__meta">Edirne · Kamu binası</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-teras-3-1024.webp" srcset="img/ref-teras-3-640.webp 640w, img/ref-teras-3-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="682" alt="Teras 3 konut blokları ve havuzları, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Teras 3 Konutları</h3><p class="ref__meta">Trabzon · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p></div>
+          <li class="ref ref--w3 ref--mid" data-reveal="3">
+            <figure class="ref__pic"><img src="img/ref-teras-3-1024.webp" srcset="img/ref-teras-3-640.webp 640w, img/ref-teras-3-1024.webp 1024w" sizes="(min-width: 64em) 25vw, (min-width: 40em) 48vw, 100vw" width="1024" height="682" alt="Teras 3 konut blokları ve havuzları, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Teras 3 Konutları</h3><p class="ref__meta">Trabzon · Konut</p><p class="ref__scope">Komple mekanik tesisatlar, klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-byd-1024.webp" srcset="img/ref-byd-640.webp 640w, img/ref-byd-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="779" alt="BYD showroomunun cam cephesi ve önündeki araçlar" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">BYD Showroom</h3><p class="ref__meta">Trabzon · Showroom</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref ref--w3 ref--mid" data-reveal>
+            <figure class="ref__pic"><img src="img/ref-byd-1024.webp" srcset="img/ref-byd-640.webp 640w, img/ref-byd-1024.webp 1024w" sizes="(min-width: 64em) 25vw, (min-width: 40em) 48vw, 100vw" width="1024" height="779" alt="BYD showroomunun cam cephesi ve önündeki araçlar" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">BYD Showroom</h3><p class="ref__meta">Trabzon · Showroom</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-rteu-1024.webp" srcset="img/ref-rteu-640.webp 640w, img/ref-rteu-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="699" alt="Recep Tayyip Erdoğan Üniversitesi yerleşkesi, Rize" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">RTE Üniversitesi</h3><p class="ref__sub">Su Ürünleri Laboratuvarı ve Fındıklı Yüksekokulu</p><p class="ref__meta">Rize · Üniversite kampüsü</p><p class="ref__scope">VRV klima sistemleri</p></div>
+          <li class="ref ref--w3 ref--mid" data-reveal="2">
+            <figure class="ref__pic"><img src="img/ref-rteu-1024.webp" srcset="img/ref-rteu-640.webp 640w, img/ref-rteu-1024.webp 1024w" sizes="(min-width: 64em) 25vw, (min-width: 40em) 48vw, 100vw" width="1024" height="699" alt="Recep Tayyip Erdoğan Üniversitesi yerleşkesi, Rize" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">RTE Üniversitesi</h3><p class="ref__sub">Su Ürünleri Laboratuvarı ve Fındıklı Yüksekokulu</p><p class="ref__meta">Rize · Üniversite kampüsü</p><p class="ref__scope">VRV klima sistemleri</p>
           </li>
-          <li class="ref">
-            <figure class="ref__pic"><img src="img/ref-villa-serander-1024.webp" srcset="img/ref-villa-serander-640.webp 640w, img/ref-villa-serander-1024.webp 1024w" sizes="(min-width: 80em) 23vw, (min-width: 64em) 30vw, (min-width: 48em) 45vw, 40vw" width="1024" height="680" alt="Villa Serander projesinin villaları, havadan" loading="lazy" decoding="async"></figure>
-            <div class="ref__body"><h3 class="ref__name">Villa Serander</h3><p class="ref__meta">Trabzon · Villa</p><p class="ref__scope">Komple mekanik tesisatlar, multi klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p></div>
+          <li class="ref ref--w6 ref--mid" data-reveal="3">
+            <figure class="ref__pic"><img src="img/ref-villa-serander-1024.webp" srcset="img/ref-villa-serander-640.webp 640w, img/ref-villa-serander-1024.webp 1024w" sizes="(min-width: 64em) 50vw, (min-width: 40em) 48vw, 100vw" width="1024" height="680" alt="Villa Serander projesinin villaları, havadan" loading="lazy" decoding="async"></figure>
+            <h3 class="ref__name">Villa Serander</h3><p class="ref__meta">Trabzon · Villa</p><p class="ref__scope">Komple mekanik tesisatlar, multi klima sistemleri, sıhhi tesisatlar, yangın tesisatları, havalandırma tesisatları</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- CALCULATOR -->
-    <section class="section calc" id="hesaplama" aria-labelledby="calc-title">
+    <!-- Hesaplama -->
+    <section class="section section--stone calc" id="hesaplama" aria-labelledby="calc-title">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Hesaplama</p>
-          <h2 class="title" id="calc-title">Klima ve kombi kapasitesi</h2>
-          <p class="section__lead">Oda ve daire alanını girin; Trabzon iklimi için yaklaşık klima (BTU) ve kombi (kW) kapasitesini görün. Kesin değer yerinde keşifle belirlenir.</p>
+        <div class="section__head grid">
+          <h2 class="h2" id="calc-title" data-reveal>Klima ve kombi kapasitesi</h2>
+          <p class="lead" data-reveal="2">Oda ve daire alanını girin; Trabzon iklimi için yaklaşık klima (BTU) ve kombi (kW) kapasitesini görün. Kesin değer yerinde keşifle belirlenir.</p>
         </div>
-        <div class="calc__grid">
-          <form id="calc" class="card calc__form" novalidate>
+        <div class="calc__grid grid">
+          <form id="calc" class="calc__form" novalidate data-reveal>
             <div class="field">
               <label class="field__label" for="oda">Oda alanı</label>
               <div class="stepper">
@@ -453,19 +460,17 @@
 
           <div class="calc__out">
             <p class="sr-only" aria-live="polite" data-out="summary"></p>
-            <div class="result">
+            <div class="result" data-reveal="2">
               <div class="result__item result__item--cool">
-                <p class="result__label">Önerilen klima</p>
                 <p class="result__num"><span data-out="klima-size">12.000</span> <span class="result__unit">BTU</span></p>
-                <p class="result__what" data-out="klima-what">bu oda için</p>
+                <p class="result__label">Önerilen klima <span class="result__what" data-out="klima-what">bu oda için</span></p>
               </div>
               <div class="result__item result__item--heat">
-                <p class="result__label">Önerilen kombi</p>
                 <p class="result__num"><span data-out="kombi-size">20</span> <span class="result__unit">kW</span></p>
-                <p class="result__what" data-out="kombi-what">110&nbsp;m² daire için</p>
+                <p class="result__label">Önerilen kombi <span class="result__what" data-out="kombi-what">110&nbsp;m² daire için</span></p>
               </div>
             </div>
-            <div class="formula">
+            <div class="formula" data-reveal="3">
               <p><span class="formula__name">Klima.</span> <span data-out="klima-formula">20 m² × 500 BTU × 1,10 güney × 1,00 ara kat × 1,00 orta yalıtım = 11.000 BTU</span>. Hesabı karşılayan en küçük standart boy önerilir: 9.000, 12.000, 18.000 ya da 24.000 BTU; boy hesaptan en fazla %5 küçük kalabilir.</p>
               <p><span class="formula__name">Kombi.</span> <span data-out="kombi-formula">110 m² × 90 W × 1,00 ara kat × 0,95 güney = 9,4 kW ısı kaybı</span>. Kaybın %20 fazlasını karşılayan ilk yaygın boy önerilir: 20, 24, 28 ya da 35 kW. Sıcak su ihtiyacı nedeniyle 20 kW’ın altına inilmez.</p>
               <p class="formula__note">Sonuçlar yaklaşıktır; kesin değer yerinde keşifle belirlenir.</p>
@@ -492,7 +497,7 @@
                 </div>
               </div>
             </div>
-            <div class="calc__cta">
+            <div class="calc__cta on-dark" data-reveal>
               <p>Sonucunuzu birlikte değerlendirelim.</p>
               <a class="btn btn--primary" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Sonucunuzla bizi arayın</a>
             </div>
@@ -501,75 +506,74 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="iletisim" aria-labelledby="contact-title">
-      <div class="container contact__grid">
-        <div class="contact__intro">
-          <p class="eyebrow eyebrow--dark">İletişim</p>
-          <h2 class="title" id="contact-title">Bize ulaşın</h2>
+    <!-- İletişim -->
+    <section class="contact" id="iletisim" aria-labelledby="contact-title">
+      <img class="contact__photo" src="img/trabzon-sahili-1600.webp" srcset="img/trabzon-sahili-900.webp 900w, img/trabzon-sahili-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Trabzon sahilinden Karadeniz: açıkta iki gemi, kıyıda olta atan balıkçılar" loading="lazy" decoding="async">
+      <div class="container contact__inner">
+        <div class="contact__card" data-reveal>
+          <h2 class="h2" id="contact-title">Bize ulaşın</h2>
           <p>Projeleriniz hakkında bilgi ve teklif almak için bizi arayabilir, e-posta gönderebilir ya da merkezimizi ziyaret edebilirsiniz.</p>
+          <ul class="contact__list" role="list">
+            <li class="contact__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <div>
+                <address>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A<br>Ortahisar / Trabzon</address>
+                <p class="contact__note">Sahil yolu üzeri, Panagia Otel’in yanı</p>
+                <a class="link contact__map" href="https://www.google.com/maps/search/?api=1&amp;query=Hedef%20Is%C4%B1%20M%C3%BChendislik%2C%20Toklu%20Mah.%20Devlet%20Sahil%20Yolu%20Cad.%20No%3A365A%2C%20Ortahisar%2C%20Trabzon" target="_blank" rel="noopener">Google Haritalar’da aç<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (yeni sekmede açılır)</span></a>
+              </div>
+            </li>
+            <li class="contact__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <a class="link" href="mailto:hedefisi@daikinbayi.com">hedefisi@daikinbayi.com</a>
+            </li>
+            <li class="contact__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              <a class="contact__big" href="tel:+904622301599"><span class="sr-only">Telefon: </span>0462 230 15 99</a>
+            </li>
+          </ul>
+          <a class="btn btn--primary btn--block" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Bizi arayın</a>
         </div>
-        <ul class="contact__list" role="list">
-          <li class="contact__item">
-            <svg class="icon contact__icon" aria-hidden="true"><use href="#i-phone"/></svg>
-            <div><p class="contact__label">Telefon</p><a class="contact__big" href="tel:+904622301599">0462 230 15 99</a></div>
-          </li>
-          <li class="contact__item">
-            <svg class="icon contact__icon" aria-hidden="true"><use href="#i-mail"/></svg>
-            <div><p class="contact__label">E-posta</p><a class="contact__link" href="mailto:hedefisi@daikinbayi.com">hedefisi@daikinbayi.com</a></div>
-          </li>
-          <li class="contact__item">
-            <svg class="icon contact__icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <div>
-              <p class="contact__label">Adres</p>
-              <address>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A<br>Ortahisar / Trabzon<br>Sahil yolu üzeri, Panagia Otel’in yanı</address>
-              <a class="contact__map" href="https://www.google.com/maps/search/?api=1&amp;query=Hedef%20Is%C4%B1%20M%C3%BChendislik%2C%20Toklu%20Mah.%20Devlet%20Sahil%20Yolu%20Cad.%20No%3A365A%2C%20Ortahisar%2C%20Trabzon" target="_blank" rel="noopener">Google Haritalar’da aç<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (yeni sekmede açılır)</span></a>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <img src="img/logo-hedefisi.webp" width="440" height="132" alt="Hedef Isı Mühendislik" loading="lazy" decoding="async">
-        <p>2000’den bu yana Trabzon’da ısıtma, soğutma, havalandırma ve mekanik tesisat. Resmi Daikin bayisi.</p>
+    <div class="container footer__inner">
+      <div class="footer__top grid">
+        <div class="footer__note">
+          <p class="footer__name">Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti.</p>
+          <p>2000’den bu yana Trabzon’da ısıtma, soğutma, havalandırma ve mekanik tesisat. Resmi Daikin bayisi.</p>
+          <address>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A, Ortahisar / Trabzon</address>
+        </div>
+        <nav class="footer__nav footer__nav--a" aria-label="Kurumsal">
+          <h2 class="footer__title">Kurumsal</h2>
+          <ul role="list">
+            <li><a href="#hakkimizda">Hakkımızda</a></li>
+            <li><a href="#misyon-vizyon">Misyon ve Vizyon</a></li>
+            <li><a href="#referanslarimiz">Referanslarımız</a></li>
+            <li><a href="#hesaplama">Hesaplama</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav footer__nav--b" aria-label="Hizmetlerimiz">
+          <h2 class="footer__title">Hizmetlerimiz</h2>
+          <ul role="list">
+            <li><a href="#hizmet-vrf">VRF ve Klima Sistemleri</a></li>
+            <li><a href="#hizmet-mekanik">Mekanik Tesisat</a></li>
+            <li><a href="#hizmet-havalandirma">Havalandırma</a></li>
+            <li><a href="#hizmet-klima">Klima</a></li>
+            <li><a href="#hizmet-endustriyel">Endüstriyel Tesisat</a></li>
+          </ul>
+        </nav>
+        <a class="footer__up" href="#top">Başa dön<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
-      <nav class="footer__col" aria-label="Kurumsal">
-        <h2 class="footer__title">Kurumsal</h2>
-        <ul role="list">
-          <li><a class="link" href="#hakkimizda">Hakkımızda</a></li>
-          <li><a class="link" href="#misyon-vizyon">Misyon ve Vizyon</a></li>
-          <li><a class="link" href="#referanslarimiz">Referanslarımız</a></li>
-          <li><a class="link" href="#hesaplama">Hesaplama</a></li>
-        </ul>
-      </nav>
-      <nav class="footer__col" aria-label="Hizmetlerimiz">
-        <h2 class="footer__title">Hizmetlerimiz</h2>
-        <ul role="list">
-          <li><a class="link" href="#hizmet-vrf">VRF ve Klima Sistemleri</a></li>
-          <li><a class="link" href="#hizmet-mekanik">Mekanik Tesisat</a></li>
-          <li><a class="link" href="#hizmet-havalandirma">Havalandırma</a></li>
-          <li><a class="link" href="#hizmet-klima">Klima</a></li>
-          <li><a class="link" href="#hizmet-endustriyel">Endüstriyel Tesisat</a></li>
-        </ul>
-      </nav>
-      <div class="footer__col">
-        <h2 class="footer__title">İletişim</h2>
-        <ul role="list" class="footer__contact">
-          <li><a class="link footer__tel" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>0462 230 15 99</a></li>
-          <li><a class="link" href="mailto:hedefisi@daikinbayi.com">hedefisi@daikinbayi.com</a></li>
-          <li>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A, Ortahisar / Trabzon</li>
-          <li><a class="link" href="https://www.instagram.com/hedefisimuhendislik/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (yeni sekmede açılır)</span></a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <div class="container footer__bottom-inner">
-        <p>© 2026 Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti. Tüm hakları saklıdır.</p>
-        <a class="link" href="#top">Başa dön</a>
+      <a class="footer__phone" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="sr-only">Telefon: </span>0462 230 15 99</a>
+      <div class="footer__meta grid">
+        <p class="footer__links">
+          <a href="mailto:hedefisi@daikinbayi.com">hedefisi@daikinbayi.com</a>
+          <a href="https://www.instagram.com/hedefisimuhendislik/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (yeni sekmede açılır)</span></a>
+        </p>
+        <p class="footer__credit">İletişim bölümündeki fotoğraf: <a href="https://commons.wikimedia.org/wiki/File:Trabzon_Sahili.jpg" target="_blank" rel="noopener">Trabzon Sahili</a>, Sezer Şahin, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" target="_blank" rel="noopener">CC BY 4.0</a>; boyutu ve renkleri düzenlenmiştir. Hizmet fotoğrafları: Pexels.</p>
+        <p class="footer__legal">© 2026 Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti. Tüm hakları saklıdır.</p>
       </div>
     </div>
   </footer>

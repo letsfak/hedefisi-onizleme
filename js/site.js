@@ -5,7 +5,7 @@ const desktop = window.matchMedia('(min-width: 64em)');
 const lower = (s) => s.toLocaleLowerCase('tr');
 const two = (n) => tr(n, 2);
 
-/* ---------- header: a soft shadow once the top bar has scrolled away ---------- */
+/* ---------- header: marked as stuck once the top bar has scrolled away ---------- */
 function initHeader() {
   const header = document.querySelector('[data-header]');
   const top = document.getElementById('top');
@@ -111,6 +111,10 @@ function initSlider(root) {
 
   const DELAY = 7000;
   root.style.setProperty('--delay', `${DELAY}ms`);
+  // the later slides' photographs wait for the page load (or the first slide change), so the opening photograph arrives first
+  const arm = () => root.classList.add('is-armed');
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm, { once: true });
   let index = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
   let playing = !reduceMotion.matches;
   const holds = new Set();
@@ -139,12 +143,16 @@ function initSlider(root) {
     startedAt = performance.now();
     timer = setTimeout(() => { timer = 0; show(index + 1); }, Math.max(0, DELAY - elapsed));
   };
+  // a slide that is fading out must not take keyboard focus or be read out
+  const settle = () => slides.forEach((slide, n) => { slide.inert = n !== index; });
   function show(target) {
     const nextIndex = (target + slides.length) % slides.length;
     if (nextIndex === index && slides[index].classList.contains('is-active')) return;
+    arm();
     index = nextIndex;
     slides.forEach((slide, n) => slide.classList.toggle('is-active', n === index));
     dots.forEach((dot, n) => (n === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    settle();
     elapsed = 0;
     run();
   }
@@ -192,8 +200,31 @@ function initSlider(root) {
   });
   stage.addEventListener('pointercancel', () => { startX = null; });
 
+  settle();
   sync();
   run();
+  // the opening slide is painted as it stands; only later slides bring their text in step by step
+  requestAnimationFrame(() => root.classList.add('is-ready'));
+}
+
+/* ---------- section parts settle into place once, as they enter the screen ----------
+   The hidden starting state lives in CSS under .js and prefers-reduced-motion: no-preference,
+   so without this module, or with reduced motion, the page simply stands finished. */
+function initReveal() {
+  const parts = [...document.querySelectorAll('[data-reveal]')];
+  if (!parts.length) return;
+  if (!('IntersectionObserver' in window) || reduceMotion.matches) {
+    parts.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  parts.forEach((el) => io.observe(el));
 }
 
 /* ---------- capacity calculator (rules of thumb in calc.js) ---------- */
@@ -274,5 +305,6 @@ const slider = document.querySelector('[data-slider]');
 if (slider) initSlider(slider);
 initCalc();
 initCoef();
+initReveal();
 document.documentElement.classList.add('js');
 window.__hedefReady = true;
