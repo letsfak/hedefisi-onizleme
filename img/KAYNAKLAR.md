@@ -27,6 +27,7 @@ Künye zorunludur ve sitenin alt bilgisinde yer alır. Fotoğraf kırpıldı (al
 | Dosya | Kaynak |
 |---|---|
 | `ref-<proje>-640.webp`, `ref-<proje>-1024.webp` | Hedef Isı Mühendislik'in referans kataloğu. 640 ve 1024 px genişliğe getirildi; kadraj sayfada ayarlanıyor. Ana ekrandaki dört fotoğrafın büyük ekranlar için 1600 px genişliğinde, netleştirilmiş birer sürümü de var (`ref-<proje>-1600.webp`). |
+| `og-hedefisi.jpg` | Bağlantı paylaşıldığında görünen önizleme görseli; firmanın logosu ve Marriott Otel referans fotoğrafıyla hazırlandı. |
 | `logo-hedefisi.webp`, `../favicon-32.png`, `../favicon-192.png`, `../apple-touch-icon.png` | Hedef Isı Mühendislik'in logosu. |
 
 Yazı tipinin kaynağı ve lisansı: `../fonts/LISANS.md`.
