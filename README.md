@@ -1,3 +1,3 @@
-# Hedef Isı Mühendislik · site önizlemesi
+# Hedef Isı Mühendislik
 
-Geçici önizleme (16 Kas 2026). Arama motorlarına kapalı. Teklif sürecinden sonra kaldırılacak.
+hedefisimuhendislik.com kurumsal sitesi. Statik HTML, CSS ve JavaScript; GitHub Pages ile yayınlanır.
