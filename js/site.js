@@ -111,10 +111,21 @@ function initSlider(root) {
 
   const DELAY = 7000;
   root.style.setProperty('--delay', `${DELAY}ms`);
-  // the later slides' photographs wait for the page load (or the first slide change), so the opening photograph arrives first
+  // The later slides' photographs wait until the opening photograph is on screen (or the first slide
+  // change), so nothing competes with it. Browsers that report the largest paint tell us the moment;
+  // the others get a pause after the page load.
   const arm = () => root.classList.add('is-armed');
-  if (document.readyState === 'complete') arm();
-  else window.addEventListener('load', arm, { once: true });
+  const opening = root.querySelector('[data-slide].is-active img');
+  try {
+    new PerformanceObserver((list, observer) => {
+      if (!list.getEntries().some((entry) => entry.element === opening)) return;
+      observer.disconnect();
+      window.setTimeout(arm, 150);
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch (error) { /* no such entry type here: the pause below covers it */ }
+  const armAfterLoad = () => window.setTimeout(arm, 2500);
+  if (document.readyState === 'complete') armAfterLoad();
+  else window.addEventListener('load', armAfterLoad, { once: true });
   let index = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
   let playing = !reduceMotion.matches;
   const holds = new Set();
