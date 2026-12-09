@@ -1,6 +1,6 @@
 // Hedef Isı: capacity rules of thumb. Pure functions, no DOM, so they can be tested in Node.
 // Every number here is a rule of thumb, shown to the visitor next to the result.
-// Coefficients are to be confirmed by Hedef Isı before launch.
+// Approximate sizing only; the final capacity is set by an on-site survey.
 
 export const KLIMA_BASE_BTU_PER_M2 = 500; // Black Sea coast, approximate
 export const KLIMA_SIZES = [9000, 12000, 18000, 24000];
