@@ -1,4 +1,4 @@
-// Hedef Isı demo: capacity rules of thumb. Pure functions, no DOM, so they can be tested in Node.
+// Hedef Isı: capacity rules of thumb. Pure functions, no DOM, so they can be tested in Node.
 // Every number here is a rule of thumb, shown to the visitor next to the result.
 // Coefficients are to be confirmed by Hedef Isı before launch.
 
@@ -91,23 +91,3 @@ const tr = (n, digits = 0) =>
   n.toLocaleString('tr-TR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 export const formatNumber = tr;
-
-/** The message that opens in WhatsApp when the visitor asks for a survey with this result. */
-export function whatsappText(rawInput) {
-  const input = cleanInput(rawInput);
-  const k = klima(input);
-  const b = kombi(input);
-  const room = `${input.oda} m², ${FACTORS.cephe[input.cephe].label.toLocaleLowerCase('tr')} cephe, ${FACTORS.kat[input.kat].label.toLocaleLowerCase('tr')}, ${FACTORS.yalitim[input.yalitim].label.toLocaleLowerCase('tr')} yalıtım`;
-  const klimaLine = k.size
-    ? `yaklaşık ${tr(k.size)} BTU klima (hesap ${tr(k.btu)} BTU)`
-    : `hesap ${tr(k.btu)} BTU, tek cihazı aşıyor`;
-  const kombiLine = b.size
-    ? `ısı kaybı yaklaşık ${tr(b.loss, 1)} kW, önerilen kombi ${b.size} kW`
-    : `ısı kaybı yaklaşık ${tr(b.loss, 1)} kW, kombi boyunu aşıyor`;
-  return [
-    'Merhaba, Hedef Isı sitesindeki hesaplayıcıyla baktım.',
-    `Oda: ${room} → ${klimaLine}.`,
-    `Daire: ${input.daire} m² → ${kombiLine}.`,
-    'Bu sonuçla ücretsiz keşif istiyorum.',
-  ].join('\n');
-}
