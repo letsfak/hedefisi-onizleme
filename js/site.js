@@ -41,7 +41,7 @@ function initMenu() {
   desktop.addEventListener('change', () => setOpen(false));
 }
 
-/* ---------- "Kurumsal" sub menu: hover opens it (CSS), the chevron button opens it for keyboard and touch ---------- */
+/* ---------- sub menus (Kurumsal, Faaliyet Alanlarımız): hover opens it (CSS), the chevron button opens it for keyboard and touch ---------- */
 function initSubmenus() {
   document.querySelectorAll('[data-sub-toggle]').forEach((button) => {
     const item = button.closest('.nav__item');
@@ -69,30 +69,6 @@ function initSubmenus() {
       if (event.target.closest('a')) set(false);
     });
   });
-}
-
-/* ---------- wide menu: underline the section in the middle of the screen ---------- */
-function initCurrentSection() {
-  if (!('IntersectionObserver' in window)) return;
-  const links = [...document.querySelectorAll('.nav__link[href^="#"]')];
-  const targets = new Map();
-  links.forEach((link) => {
-    const id = link.getAttribute('href').slice(1);
-    const section = id === 'top' ? null : document.getElementById(id);
-    if (section) targets.set(section, link);
-  });
-  const mission = document.getElementById('misyon-vizyon');
-  const corporate = links.find((link) => link.getAttribute('href') === '#hakkimizda');
-  if (mission && corporate) targets.set(mission, corporate);
-  if (!targets.size) return;
-  const visible = new Set();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
-    const current = [...targets.keys()].find((section) => visible.has(section));
-    const link = current ? targets.get(current) : null;
-    links.forEach((a) => a.classList.toggle('is-current', a === link));
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  targets.forEach((_, section) => io.observe(section));
 }
 
 /* ---------- hero slider ----------
@@ -311,7 +287,6 @@ function initCoef() {
 initHeader();
 initMenu();
 initSubmenus();
-initCurrentSection();
 const slider = document.querySelector('[data-slider]');
 if (slider) initSlider(slider);
 initCalc();

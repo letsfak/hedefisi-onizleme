@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Klima ve Kombi Kapasitesi Hesaplama | Hedef Isı Mühendislik</title>
+  <meta name="description" content="Oda ve daire alanını girin; Trabzon iklimi için yaklaşık klima (BTU) ve kombi (kW) kapasitesini görün.">
+  <link rel="canonical" href="https://hedefisimuhendislik.com/hesaplama/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://hedefisimuhendislik.com/hesaplama/">
+  <meta property="og:site_name" content="Hedef Isı Mühendislik">
+  <meta property="og:title" content="Klima ve Kombi Kapasitesi Hesaplama | Hedef Isı Mühendislik">
+  <meta property="og:description" content="Oda ve daire alanını girin; Trabzon iklimi için yaklaşık klima (BTU) ve kombi (kW) kapasitesini görün.">
+  <meta property="og:image" content="https://hedefisimuhendislik.com/img/og-hedefisi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hedef Isı Mühendislik: iklimlendirme ve mekanik tesisat, Trabzon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#151515">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/archivo-metin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/archivo-metin-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/early.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19 12Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="a-vrv" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="29" rx="2"/><circle cx="16" cy="22.5" r="7"/><circle cx="32" cy="22.5" r="7"/><path d="M16 17.5v10M11 22.5h10M32 17.5v10M27 22.5h10M10 37v4M38 37v4"/></symbol>
+    <symbol id="a-isi" viewBox="0 0 48 48"><path d="M24 6v36"/><path d="M24 15a9 9 0 0 0 0 18"/><path d="M7 24h6M11 11.5l4 4M11 36.5l4-4M17 6.8l1.8 4.6M17 41.2l1.8-4.6"/><path d="M24 24h17M24 24l12-12M24 24l12 12M36 20l4 4-4 4M31 13.5h5v5M31 34.5h5v-5"/></symbol>
+    <symbol id="a-split" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="15" rx="3"/><path d="M9 19.5h30"/><path d="M14 29c-2 3 2 5 0 8s2 4 0 6M24 29c-2 3 2 5 0 8s2 4 0 6M34 29c-2 3 2 5 0 8s2 4 0 6"/></symbol>
+    <symbol id="a-yangin" viewBox="0 0 48 48"><path d="M24 3v8M18 11h12l-2 8h-8z"/><path d="M13 23h22"/><path d="M24 23v4"/><path d="M18 30l-4 6M24 30v8M30 30l4 6M12 29l-5 3M36 29l5 3M15 40l-2 3M33 40l2 3"/></symbol>
+    <symbol id="a-mekanik" viewBox="0 0 48 48"><path d="M3 33h13M32 33h13M3 27v12M45 27v12"/><path d="M16 26l16 14V26L16 40z"/><path d="M24 33V18M16 14h16"/><circle cx="38" cy="12" r="6"/><path d="M38 12l3-3M38 18v9"/></symbol>
+    <symbol id="a-hava" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="2.5"/><path d="M24 21.5c0-7 3-11 9-11 0 6-4 10-9 11z"/><path d="M24 21.5c0-7 3-11 9-11 0 6-4 10-9 11z" transform="rotate(120 24 24)"/><path d="M24 21.5c0-7 3-11 9-11 0 6-4 10-9 11z" transform="rotate(240 24 24)"/></symbol>
+  </svg>
+
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+
+  <div class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a class="topbar__item topbar__tel" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="sr-only">Telefon: </span>0462 230 15 99</a>
+      <p class="topbar__item topbar__addr"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A, Ortahisar / Trabzon</span></p>
+      <a class="topbar__item topbar__mail" href="mailto:hedefisi@daikinbayi.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>hedefisi@daikinbayi.com</a>
+    </div>
+  </div>
+
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="/"><img src="/img/logo-hedefisi.webp" width="440" height="132" alt="Hedef Isı Mühendislik, ana sayfa"></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+        <span data-menu-label>Menü</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Ana menü">
+        <ul class="nav__list" role="list">
+          <li class="nav__item"><a class="nav__link" href="/">Ana Sayfa</a></li>
+          <li class="nav__item nav__item--sub">
+            <a class="nav__link" href="/kurumsal/">Kurumsal</a>
+            <button type="button" class="nav__subtoggle" aria-expanded="false" aria-controls="nav-kurumsal" data-sub-toggle>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="sr-only">Kurumsal alt menüsü</span>
+            </button>
+            <ul class="nav__sub" id="nav-kurumsal" role="list">
+              <li><a class="nav__sublink" href="/kurumsal/#hakkimizda">Hakkımızda</a></li>
+              <li><a class="nav__sublink" href="/kurumsal/#misyon-vizyon">Misyon ve Vizyon</a></li>
+            </ul>
+          </li>
+          <li class="nav__item nav__item--sub">
+            <a class="nav__link" href="/faaliyet-alanlarimiz/">Faaliyet Alanlarımız</a>
+            <button type="button" class="nav__subtoggle" aria-expanded="false" aria-controls="nav-alanlar" data-sub-toggle>
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span class="sr-only">Faaliyet Alanlarımız alt menüsü</span>
+            </button>
+            <ul class="nav__sub" id="nav-alanlar" role="list">
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/vrv-klima-sistemleri/">VRV Klima Sistemleri</a></li>
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/isi-pompasi/">Isı Pompası</a></li>
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/split-klima/">Split Klima</a></li>
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/yangin-tesisati/">Yangın Tesisatı</a></li>
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/mekanik-tesisat/">Mekanik Tesisat</a></li>
+              <li><a class="nav__sublink" href="/faaliyet-alanlarimiz/havalandirma/">Havalandırma</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="/referanslar/">Başlıca Referanslar</a></li>
+          <li class="nav__item"><a class="nav__link is-current" aria-current="page" href="/hesaplama/">Hesaplama</a></li>
+          <li class="nav__item"><a class="nav__link" href="/iletisim/">İletişim</a></li>
+        </ul>
+      </nav>
+      <a class="header__call" href="tel:+904622301599" aria-label="Bizi arayın: 0462 230 15 99"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="header__call-num">0462 230 15 99</span></a>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="section section--stone calc calc--page" id="hesaplama" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section__head grid">
+          <div class="calc__title">
+            <nav class="crumbs" aria-label="Bulunduğunuz yer"><ol role="list"><li><a href="/">Ana Sayfa</a></li><li><span aria-current="page">Hesaplama</span></li></ol></nav>
+            <h1 class="h1" id="calc-title">Klima ve kombi kapasitesi</h1>
+          </div>
+          <p class="lead">Oda ve daire alanını girin; Trabzon iklimi için yaklaşık klima (BTU) ve kombi (kW) kapasitesini görün. Kesin değer yerinde keşifle belirlenir.</p>
+        </div>
+        <div class="calc__grid grid">
+          <form id="calc" class="calc__form" novalidate data-reveal>
+            <div class="field">
+              <label class="field__label" for="oda">Oda alanı</label>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="-1" data-for="oda" aria-label="Oda alanını 1 m² azalt">−</button>
+                <input id="oda" name="oda" type="number" inputmode="numeric" min="5" max="150" step="1" value="20" aria-describedby="oda-unit">
+                <span id="oda-unit" class="stepper__unit">m²</span>
+                <button type="button" class="stepper__btn" data-step="1" data-for="oda" aria-label="Oda alanını 1 m² artır">+</button>
+              </div>
+            </div>
+            <fieldset class="choice">
+              <legend class="field__label">Odanın cephesi</legend>
+              <div class="choice__row">
+                <label><input type="radio" name="cephe" value="kuzey"><span>Kuzey</span></label>
+                <label><input type="radio" name="cephe" value="dogu"><span>Doğu</span></label>
+                <label><input type="radio" name="cephe" value="bati"><span>Batı</span></label>
+                <label><input type="radio" name="cephe" value="guney" checked><span>Güney</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="choice">
+              <legend class="field__label">Kat</legend>
+              <div class="choice__row">
+                <label><input type="radio" name="kat" value="ara" checked><span>Ara kat</span></label>
+                <label><input type="radio" name="kat" value="zemin"><span>Zemin kat</span></label>
+                <label><input type="radio" name="kat" value="cati"><span>Çatı katı</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="choice">
+              <legend class="field__label">Yalıtım</legend>
+              <div class="choice__row">
+                <label><input type="radio" name="yalitim" value="iyi"><span>İyi, mantolu</span></label>
+                <label><input type="radio" name="yalitim" value="orta" checked><span>Orta</span></label>
+                <label><input type="radio" name="yalitim" value="zayif"><span>Zayıf, yalıtımsız</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label class="field__label" for="daire">Dairenin tamamı, kombi için</label>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-step="-5" data-for="daire" aria-label="Daire alanını 5 m² azalt">−</button>
+                <input id="daire" name="daire" type="number" inputmode="numeric" min="30" max="400" step="5" value="110" aria-describedby="daire-unit">
+                <span id="daire-unit" class="stepper__unit">m²</span>
+                <button type="button" class="stepper__btn" data-step="5" data-for="daire" aria-label="Daire alanını 5 m² artır">+</button>
+              </div>
+            </div>
+            <noscript><p class="calc__noscript">Hesaplayıcı JavaScript ile çalışır. Kapalıysa yandaki formülle elle hesaplayabilir ya da bizi arayabilirsiniz: 0462 230 15 99.</p></noscript>
+          </form>
+
+          <div class="calc__out">
+            <p class="sr-only" aria-live="polite" data-out="summary"></p>
+            <div class="result" data-reveal="2">
+              <div class="result__item result__item--cool">
+                <p class="result__num"><span data-out="klima-size">12.000</span> <span class="result__unit">BTU</span></p>
+                <p class="result__label">Önerilen klima <span class="result__what" data-out="klima-what">bu oda için</span></p>
+              </div>
+              <div class="result__item result__item--heat">
+                <p class="result__num"><span data-out="kombi-size">20</span> <span class="result__unit">kW</span></p>
+                <p class="result__label">Önerilen kombi <span class="result__what" data-out="kombi-what">110&nbsp;m² daire için</span></p>
+              </div>
+            </div>
+            <div class="formula" data-reveal="3">
+              <p><span class="formula__name">Klima.</span> <span data-out="klima-formula">20 m² × 500 BTU × 1,10 güney × 1,00 ara kat × 1,00 orta yalıtım = 11.000 BTU</span>. Hesabı karşılayan en küçük standart boy önerilir: 9.000, 12.000, 18.000 ya da 24.000 BTU; boy hesaptan en fazla %5 küçük kalabilir.</p>
+              <p><span class="formula__name">Kombi.</span> <span data-out="kombi-formula">110 m² × 90 W × 1,00 ara kat × 0,95 güney = 9,4 kW ısı kaybı</span>. Kaybın %20 fazlasını karşılayan ilk yaygın boy önerilir: 20, 24, 28 ya da 35 kW. Sıcak su ihtiyacı nedeniyle 20 kW’ın altına inilmez.</p>
+              <p class="formula__note">Sonuçlar yaklaşıktır; kesin değer yerinde keşifle belirlenir.</p>
+              <div class="coef">
+                <button type="button" class="coef__toggle" aria-expanded="true" aria-controls="coef-panel">Hesapta kullanılan katsayılar<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+                <div id="coef-panel" class="coef__panel">
+                  <table>
+                    <caption class="sr-only">Hesapta kullanılan katsayılar</caption>
+                    <thead><tr><th scope="col">Seçim</th><th scope="col">Klima çarpanı</th><th scope="col">Kombi çarpanı</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Kuzey cephe</th><td>0,90</td><td>1,10</td></tr>
+                      <tr><th scope="row">Doğu cephe</th><td>1,00</td><td>1,00</td></tr>
+                      <tr><th scope="row">Batı cephe</th><td>1,10</td><td>1,00</td></tr>
+                      <tr><th scope="row">Güney cephe</th><td>1,10</td><td>0,95</td></tr>
+                      <tr><th scope="row">Ara kat</th><td>1,00</td><td>1,00</td></tr>
+                      <tr><th scope="row">Zemin kat</th><td>0,95</td><td>1,10</td></tr>
+                      <tr><th scope="row">Çatı katı</th><td>1,20</td><td>1,15</td></tr>
+                      <tr><th scope="row">İyi yalıtım</th><td>0,90</td><td>60 W/m²</td></tr>
+                      <tr><th scope="row">Orta yalıtım</th><td>1,00</td><td>90 W/m²</td></tr>
+                      <tr><th scope="row">Zayıf yalıtım</th><td>1,15</td><td>120 W/m²</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="coef__note">Klimada taban değer 500 BTU/m² (Karadeniz kıyısı). Güney cephe yazın odayı ısıtır, kışın ısı kaybını azaltır; bu yüzden iki hesapta ters yönde çalışır.</p>
+                </div>
+              </div>
+            </div>
+            <div class="calc__cta on-dark" data-reveal>
+              <p>Sonucunuzu birlikte değerlendirelim.</p>
+              <a class="btn btn--primary" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Sonucunuzla bizi arayın</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section apicsec" aria-labelledby="sistem-title">
+      <div class="container">
+        <div class="section__head grid">
+          <h2 class="h2" id="sistem-title" data-reveal>Hangi sistem size uygun?</h2>
+          <p class="lead" data-reveal="2">Tek oda için split klima, çok odalı yapılarda VRV, ısıtma için ısı pompası ya da kalorifer. Yapınıza uygun sistemi birlikte seçelim.</p>
+        </div>
+        <ul class="apics apics--4" role="list">
+          <li data-reveal="1">
+            <a class="apic" href="/faaliyet-alanlarimiz/split-klima/">
+              <span class="apic__pic"><img class="pos-split-klima" src="/img/alan-split-1024.webp" srcset="/img/alan-split-640.webp 640w, /img/alan-split-1024.webp 1024w" sizes="(min-width: 64em) 30vw, (min-width: 40em) 48vw, 100vw" width="1024" height="683" alt="" loading="lazy" decoding="async"></span>
+              <h3 class="apic__name">Split Klima<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+              <span class="apic__text">Ev, ofis ve mağazalar için duvar tipi, salon tipi, kaset tipi ve multi split klimalar.</span>
+            </a>
+          </li>
+          <li data-reveal="2">
+            <a class="apic" href="/faaliyet-alanlarimiz/vrv-klima-sistemleri/">
+              <span class="apic__pic"><img class="pos-vrv-klima-sistemleri" src="/img/alan-vrv-1024.webp" srcset="/img/alan-vrv-640.webp 640w, /img/alan-vrv-1024.webp 1024w" sizes="(min-width: 64em) 30vw, (min-width: 40em) 48vw, 100vw" width="1024" height="683" alt="" loading="lazy" decoding="async"></span>
+              <h3 class="apic__name">VRV Klima Sistemleri<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+              <span class="apic__text">Otel, ofis ve kamu binalarında her odanın ayrı ayarlandığı merkezi klima sistemleri.</span>
+            </a>
+          </li>
+          <li data-reveal="3">
+            <a class="apic" href="/faaliyet-alanlarimiz/isi-pompasi/">
+              <span class="apic__pic"><img class="pos-isi-pompasi" src="/img/alan-isi-pompasi-1024.webp" srcset="/img/alan-isi-pompasi-640.webp 640w, /img/alan-isi-pompasi-1024.webp 1024w" sizes="(min-width: 64em) 30vw, (min-width: 40em) 48vw, 100vw" width="1024" height="683" alt="" loading="lazy" decoding="async"></span>
+              <h3 class="apic__name">Isı Pompası<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+              <span class="apic__text">Isıtma, soğutma ve sıcak suyu tek sistemde karşılayan, yakıt yakmadan çalışan çözüm.</span>
+            </a>
+          </li>
+          <li data-reveal="1">
+            <a class="apic" href="/faaliyet-alanlarimiz/mekanik-tesisat/">
+              <span class="apic__pic"><img class="pos-mekanik-tesisat" src="/img/alan-mekanik-1024.webp" srcset="/img/alan-mekanik-640.webp 640w, /img/alan-mekanik-1024.webp 1024w" sizes="(min-width: 64em) 30vw, (min-width: 40em) 48vw, 100vw" width="1024" height="683" alt="" loading="lazy" decoding="async"></span>
+              <h3 class="apic__name">Mekanik Tesisat<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></h3>
+              <span class="apic__text">Temiz su, pis su, kalorifer ve yerden ısıtma tesisatları tek elden.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <h2 class="cta__title" id="cta-title">Projeniz için bizi arayın</h2>
+        <p class="cta__text">Bilgi ve teklif için merkezimize telefonla ya da <span class="nobr">e-postayla</span> ulaşabilirsiniz.</p>
+        <div class="cta__actions">
+          <a class="btn btn--ink" href="tel:+904622301599"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>0462 230 15 99</a>
+          <a class="btn btn--light" href="/iletisim/">İletişim bilgileri<svg class="icon icon--go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__top grid">
+        <div class="footer__note">
+          <p class="footer__name">Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti.</p>
+          <p>2000’den bu yana iklimlendirme ve mekanik tesisat. Trabzon merkezli, resmi Daikin bayisi.</p>
+          <p>Toklu Mah. Devlet Sahil Yolu Cad. No: 365A<br>Ortahisar / Trabzon</p>
+          <p><a href="tel:+904622301599">0462 230 15 99</a><br><a href="mailto:hedefisi@daikinbayi.com">hedefisi@daikinbayi.com</a></p>
+        </div>
+        <nav class="footer__nav footer__nav--a" aria-label="Kurumsal">
+          <h2 class="footer__title">Kurumsal</h2>
+          <ul role="list">
+            <li><a href="/kurumsal/#hakkimizda">Hakkımızda</a></li>
+            <li><a href="/kurumsal/#misyon-vizyon">Misyon ve Vizyon</a></li>
+            <li><a href="/referanslar/">Başlıca Referanslar</a></li>
+            <li><a href="/hesaplama/">Hesaplama</a></li>
+            <li><a href="/iletisim/">İletişim</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav footer__nav--b" aria-label="Faaliyet alanlarımız">
+          <h2 class="footer__title">Faaliyet Alanlarımız</h2>
+          <ul role="list">
+            <li><a href="/faaliyet-alanlarimiz/vrv-klima-sistemleri/">VRV Klima Sistemleri</a></li>
+            <li><a href="/faaliyet-alanlarimiz/isi-pompasi/">Isı Pompası</a></li>
+            <li><a href="/faaliyet-alanlarimiz/split-klima/">Split Klima</a></li>
+            <li><a href="/faaliyet-alanlarimiz/yangin-tesisati/">Yangın Tesisatı</a></li>
+            <li><a href="/faaliyet-alanlarimiz/mekanik-tesisat/">Mekanik Tesisat</a></li>
+            <li><a href="/faaliyet-alanlarimiz/havalandirma/">Havalandırma</a></li>
+          </ul>
+        </nav>
+        <a class="footer__up" href="#top">Başa dön<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+      <div class="footer__meta">
+        <p class="footer__links">
+          <a href="https://www.instagram.com/hedefisimuhendislik/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (yeni sekmede açılır)</span></a>
+          <a href="/gorsel-kaynaklari/">Görsel kaynakları</a>
+        </p>
+        <p class="footer__legal">© 2026 Hedef Isı Mühendislik İnşaat Sanayi Ticaret Ltd. Şti. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/site.js"></script>
+</body>
+</html>
