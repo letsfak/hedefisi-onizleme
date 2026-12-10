@@ -177,7 +177,7 @@ table { border-collapse: collapse; }
   .nav__subtoggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
   .nav__sub { display: none; position: absolute; top: 100%; left: 0; z-index: 2; min-width: 15rem; padding: 0.5rem 0; background: var(--ink); }
   .nav__item--sub.is-open > .nav__sub { display: block; }
-  .nav__sublink { padding: 0 1.25rem; color: #fff; }
+  .nav__sublink { padding: 0 1.25rem; color: #fff; white-space: nowrap; }
   .nav__sublink:focus-visible { outline-offset: -3px; }
 }
 @media (min-width: 64em) and (hover: hover) {
@@ -297,11 +297,11 @@ html:not(.js) .hero__controls { display: none; }
   .section__head > .lead, .section__head > .map { grid-column: 7 / -1; }
 }
 
-/* ---------- rakam bandı: kuruluş yılı, referans sayısı, iller, bayilik ---------- */
+/* ---------- bilgi bandı: kuruluş yılı, uzmanlık alanları, çalışılan coğrafya, bayilik ---------- */
 .facts { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
 .facts__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem) var(--gap); }
-.facts__cell { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem; min-width: 0; }
-.facts__cell dd { font-size: var(--step-hero); }
+.facts__cell { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem; min-width: 0; container-type: inline-size; }
+.facts__cell dd { font-size: var(--step-hero); font-size: min(var(--step-hero), 31cqi); }
 .facts__cell dt { max-width: 17rem; font-weight: 500; line-height: 1.3; }
 @media (min-width: 64em) { .facts__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -329,6 +329,7 @@ html:not(.js) .hero__controls { display: none; }
 .mission__cols { row-gap: clamp(2rem, 3.5vw, 3rem); }
 .mission__item { grid-column: 1 / -1; }
 .mission__item .h3 { margin-bottom: 0.75rem; }
+.mission__more { margin-top: 1rem; max-width: 38rem; }
 @media (min-width: 48em) { .mission__item { grid-column: span 6; } }
 
 /* ---------- hizmetler: beş karo. VRF iki sıra boyunca uzanır: üstte yazı, altta fotoğraf ----------
@@ -382,7 +383,7 @@ html:not(.js) .hero__controls { display: none; }
 
 /* ---------- referanslar: mürekkep zemin, il haritası, büyük kartlar ve dizin ---------- */
 .refs__intro { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
-/* il haritası: Türkiye dış hattı (Natural Earth, kamu malı), il merkezlerinde proje sayısı */
+/* il haritası: Türkiye dış hattı (Natural Earth, kamu malı), il merkezlerinde nokta ve il adı */
 .map { min-width: 0; }
 .map__stage { position: relative; margin-top: 1.25rem; }
 .map__land { width: 100%; height: auto; fill: #3a3a36; }
@@ -393,8 +394,7 @@ html:not(.js) .hero__controls { display: none; }
 .map__pin--trabzon { left: 73.41%; top: 17.46%; }
 .map__pin--rize { left: 77.62%; top: 17.18%; }
 .map__dot { position: absolute; left: -0.375rem; top: -0.375rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #fff; }
-.map__pin--trabzon .map__dot { left: -0.625rem; top: -0.625rem; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; background: var(--accent); color: var(--ink); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.map__pin--trabzon .map__dot span { display: none; }
+.map__pin--trabzon .map__dot { left: -0.625rem; top: -0.625rem; width: 1.25rem; height: 1.25rem; background: var(--accent); }
 .map__label { position: absolute; left: 0.75rem; top: -0.6rem; font-size: var(--step-small); line-height: 1.2; white-space: nowrap; color: #fff; }
 .map__label b { font-weight: 700; }
 .map__pin--edirne .map__label { left: -0.375rem; top: auto; bottom: 0.7rem; }
@@ -402,10 +402,8 @@ html:not(.js) .hero__controls { display: none; }
 .map__pin--trabzon .map__label { left: 0; top: 1rem; transform: translateX(-50%); }
 .map__cap { margin-top: 0.9rem; font-size: var(--step-small); color: var(--on-dark-muted); }
 @media (min-width: 48em) {
-  .map__pin--trabzon .map__dot { left: -1.375rem; top: -1.375rem; width: 2.75rem; height: 2.75rem; font-size: var(--step-lead); }
-  .map__pin--trabzon .map__dot span { display: inline; }
-  .map__pin--trabzon .map__label { top: 1.75rem; }
-  .map__n { display: none; }
+  .map__pin--trabzon .map__dot { left: -0.875rem; top: -0.875rem; width: 1.75rem; height: 1.75rem; }
+  .map__pin--trabzon .map__label { top: 1.25rem; }
 }
 /* ilk dört referans büyük kart; kalanlar küçük fotoğraflı dizin: geniş ekranda dört sütun, telefonda satır */
 .wall { row-gap: clamp(1rem, 2.6vw, 2.25rem); }
