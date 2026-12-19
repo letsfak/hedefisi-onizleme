@@ -10,7 +10,7 @@ Ana ekran slaytlarında ve faaliyet alanı sayfalarında kullanılır. Fotoğraf
 |---|---|---|---|---|
 | `alan-vrv-*.webp` | VRV Klima Sistemleri | https://www.pexels.com/photo/fans-on-roof-19016904/ | tu nguyen | Pexels lisansı |
 | `alan-isi-pompasi-*.webp` | Isı Pompası | https://commons.wikimedia.org/wiki/File:Heat_pump_on_balcony.jpg | Wikideas1 | CC0 1.0 |
-| `alan-split-*.webp` | Split Klima | https://commons.wikimedia.org/wiki/File:DAIKIN_AIR_CONDITIONER_INDOOR_UNIT_FTXB235ACLW.jpg | Dinkun Chen | CC BY-SA 4.0 |
+| `alan-split-*.webp` | Isıtma ve Soğutma (split) | https://commons.wikimedia.org/wiki/File:DAIKIN_AIR_CONDITIONER_INDOOR_UNIT_FTXB235ACLW.jpg | Dinkun Chen | CC BY-SA 4.0 (arka plan sadeleştirildi, enerji etiketi kaldırıldı) |
 | `alan-yangin-*.webp` | Yangın Tesisatı | https://commons.wikimedia.org/wiki/File:Fire_Pump_Room,_Brisbane,_2021.jpg | Kgbo | CC BY-SA 4.0 |
 | `alan-mekanik-*.webp` | Mekanik Tesisat | https://commons.wikimedia.org/wiki/File:Public_domain_image_-_underfloor_heating_installation.JPG | Kiwiev | CC0 1.0 |
 | `alan-havalandirma-*.webp` | Havalandırma | https://commons.wikimedia.org/wiki/File:Teknisk_rom_(School_build._Lilleh._Norway_2024-09._Mechan._room_Air_ventil._Hot_water_Heat_recov._unit)_Hovedfordeler_Varmeanlegg_Ventilasjon_Isolerte_r%C3%B8r_kanaler_varmtvannsbereder_aggregat_vifte_el-tavle_stige_elkabler_vask_lagring_e.jpg | Wolfmann | CC BY-SA 4.0 |

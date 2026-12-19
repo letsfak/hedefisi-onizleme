@@ -7,7 +7,7 @@
   var moved = {
     '#hakkimizda': '/kurumsal/#hakkimizda', '#misyon-vizyon': '/kurumsal/#misyon-vizyon',
     '#hizmetlerimiz': '/faaliyet-alanlarimiz/', '#hizmet-endustriyel': '/faaliyet-alanlarimiz/',
-    '#hizmet-vrf': '/faaliyet-alanlarimiz/vrv-klima-sistemleri/', '#hizmet-klima': '/faaliyet-alanlarimiz/split-klima/',
+    '#hizmet-vrf': '/faaliyet-alanlarimiz/vrv-klima-sistemleri/', '#hizmet-klima': '/faaliyet-alanlarimiz/isitma-sogutma/',
     '#hizmet-mekanik': '/faaliyet-alanlarimiz/mekanik-tesisat/', '#hizmet-havalandirma': '/faaliyet-alanlarimiz/havalandirma/',
     '#referanslarimiz': '/referanslar/', '#hesaplama': '/hesaplama/', '#iletisim': '/iletisim/'
   };
