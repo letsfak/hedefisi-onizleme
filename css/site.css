@@ -62,7 +62,7 @@ table { border-collapse: collapse; }
 .skip:focus { left: 0.75rem; }
 
 /* ---------- yazı ---------- */
-.h1, .h2, .h3, .slide__title, .rail__title, .result__num, .facts__cell dd, .contact__phone, .cta__title {
+.h1, .h2, .h3, .slide__title, .result__num, .facts__cell dd, .contact__phone, .cta__title {
   font-family: var(--font); font-weight: 700; letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance;
 }
 .h1 { font-size: var(--step-hero); }
@@ -264,22 +264,11 @@ html:not(.js) .hero__controls { display: none; }
 /* hareket istenmiyorsa geçiş yok: yalnız seçili slayt yer tutar */
 @media (prefers-reduced-motion: reduce) { .js .slide:not(.is-active) { display: none; } }
 
-/* ---------- ray: firmanın adı, ne yaptığı, telefon ---------- */
-.rail { background: var(--ink); color: var(--on-dark); }
-.rail__inner { display: flex; flex-direction: column; gap: 0.75rem 1rem; padding-block: 1.25rem 2.25rem; }
-.rail__title { font-size: var(--step-head); color: #fff; }
-.rail__text { max-width: 46ch; }
-@media (min-width: 48em) {
-  .rail__inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem clamp(1.5rem, 4vw, 4rem); min-height: 7.5rem; padding-block: 1.25rem; }
-  .rail__title { flex: none; white-space: nowrap; }
-  .rail__text { order: 3; flex: 1 0 100%; max-width: none; }
-  .rail__action { flex: none; }
-}
-@media (min-width: 64em) {
-  .rail__inner { flex-wrap: nowrap; justify-content: flex-start; }
-  .rail__text { order: 0; flex: 1; max-width: 46ch; }
-  .rail__action { margin-left: auto; }
-}
+/* ---------- bayilik bandı: Daikin'in orijinal amblemi, yanında kısa not ---------- */
+.dealer { background: var(--stone); }
+.dealer__inner { display: flex; align-items: center; gap: 1rem clamp(1.25rem, 3vw, 2rem); padding-block: clamp(1.5rem, 3vw, 2.25rem); }
+.dealer__logo { flex: none; width: auto; height: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); }
+.dealer__text { padding-left: clamp(1.25rem, 3vw, 2rem); border-left: 2px solid var(--ink); font-size: var(--step-lead); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
 
 /* ---------- bölümler ----------
    Bölüm başlığı her yerde aynı: adı solda (1–5. sütun), açıklaması sağda (7–12. sütun), alt kenarları hizalı. */
