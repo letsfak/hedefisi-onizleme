@@ -269,6 +269,8 @@ html:not(.js) .hero__controls { display: none; }
 .dealer__inner { display: flex; align-items: center; gap: 1rem clamp(1.25rem, 3vw, 2rem); padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .dealer__logo { flex: none; width: auto; height: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); }
 .dealer__text { padding-left: clamp(1.25rem, 3vw, 2rem); border-left: 2px solid var(--ink); font-size: var(--step-lead); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.dealer__line { white-space: nowrap; }
+@media (max-width: 35.99em) { .dealer__inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; } .dealer__text { padding-left: 0; border-left: 0; } }
 
 /* ---------- bölümler ----------
    Bölüm başlığı her yerde aynı: adı solda (1–5. sütun), açıklaması sağda (7–12. sütun), alt kenarları hizalı. */
@@ -306,7 +308,7 @@ html:not(.js) .hero__controls { display: none; }
 .fact dd { font-weight: 600; line-height: 1.35; }
 /* Hakkımızda: fotoğraf yerine firma logosu, taş zeminli karoda */
 .about__logo { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: clamp(2rem, 7vw, 5rem); background: var(--stone); }
-.about__logo img { width: 100%; max-width: 30rem; height: auto; }
+.about__logo img { width: 100%; max-width: 27.5rem; height: auto; }
 @media (min-width: 64em) {
   .about__photo, .about__logo { grid-column: 1 / span 6; }
   .about__side { grid-column: 7 / -1; }
@@ -335,16 +337,50 @@ html:not(.js) .hero__controls { display: none; }
 .map__land { width: 100%; height: auto; fill: #3a3a36; }
 .map__pins { position: absolute; inset: 0; }
 .map__pin { position: absolute; width: 0; height: 0; }
-.map__pin--edirne { left: 4.66%; top: 6.72%; }
-.map__pin--istanbul { left: 17.32%; top: 17.37%; }
-.map__pin--trabzon { left: 73.41%; top: 17.46%; }
-.map__pin--rize { left: 77.62%; top: 17.18%; }
-.map__dot { position: absolute; left: -0.375rem; top: -0.375rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #fff; }
+/* harita illeri: build6 yazar */
+.map__pin--trabzon { left: 73.41%; top: 17.46%; --n: 0.0; }
+.map__pin--rize { left: 77.62%; top: 17.18%; --n: 0.3; }
+.map__pin--samsun { left: 55.72%; top: 12.94%; --n: 0.6; }
+.map__pin--ordu { left: 63.80%; top: 17.76%; --n: 0.9; }
+.map__pin--giresun { left: 66.48%; top: 18.89%; --n: 1.2; }
+.map__pin--zonguldak { left: 32.05%; top: 10.23%; --n: 1.5; }
+.map__pin--istanbul { left: 17.32%; top: 17.37%; --n: 1.8; }
+.map__pin--edirne { left: 4.66%; top: 6.72%; --n: 2.1; }
+.map__pin--tekirdag { left: 9.66%; top: 17.85%; --n: 2.4; }
+.map__pin--kocaeli { left: 22.34%; top: 21.24%; --n: 2.7; }
+.map__pin--bursa { left: 17.75%; top: 30.42%; --n: 3.0; }
+.map__pin--balikesir { left: 11.59%; top: 39.02%; --n: 3.3; }
+.map__pin--izmir { left: 7.73%; top: 58.52%; --n: 3.6; }
+.map__pin--aydin { left: 11.38%; top: 67.56%; --n: 3.9; }
+.map__pin--mugla { left: 14.11%; top: 77.76%; --n: 4.2; }
+.map__pin--denizli { left: 17.88%; top: 68.83%; --n: 4.5; }
+.map__pin--afyonkarahisar { left: 25.56%; top: 53.32%; --n: 4.8; }
+.map__pin--antalya { left: 26.38%; top: 82.83%; --n: 5.1; }
+.map__pin--isparta { left: 25.56%; top: 69.01%; --n: 5.4; }
+.map__pin--mersin { left: 46.90%; top: 84.18%; --n: 5.7; }
+.map__pin--adana { left: 50.45%; top: 81.19%; --n: 6.0; }
+.map__pin--hatay { left: 54.84%; top: 93.89%; --n: 6.3; }
+.map__pin--ankara { left: 37.59%; top: 34.48%; --n: 6.6; }
+.map__pin--eskisehir { left: 25.37%; top: 36.98%; --n: 6.9; }
+.map__pin--konya { left: 35.68%; top: 67.27%; --n: 7.2; }
+.map__pin--kayseri { left: 51.29%; top: 53.80%; --n: 7.5; }
+.map__pin--sivas { left: 59.31%; top: 37.44%; --n: 7.8; }
+.map__pin--erzurum { left: 81.50%; top: 34.93%; --n: 8.1; }
+.map__pin--kars { left: 91.07%; top: 23.85%; --n: 8.4; }
+.map__pin--van { left: 92.51%; top: 57.29%; --n: 8.7; }
+.map__pin--malatya { left: 66.06%; top: 59.61%; --n: 9.0; }
+.map__pin--elazig { left: 70.85%; top: 54.43%; --n: 9.3; }
+.map__pin--gaziantep { left: 61.22%; top: 80.14%; --n: 9.6; }
+.map__pin--sanliurfa { left: 68.60%; top: 78.66%; --n: 9.9; }
+.map__pin--diyarbakir { left: 76.09%; top: 66.63%; --n: 10.2; }
+.map__pin--mardin { left: 78.67%; top: 76.08%; --n: 10.5; }
+.map__pin--batman { left: 80.82%; top: 67.16%; --n: 10.8; }
+/* harita illeri sonu */
+.map__dot { position: absolute; left: -0.25rem; top: -0.25rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fff; }
+@media (min-width: 48em) { .map__dot { left: -0.3125rem; top: -0.3125rem; width: 0.625rem; height: 0.625rem; } }
 .map__pin--trabzon .map__dot { left: -0.625rem; top: -0.625rem; width: 1.25rem; height: 1.25rem; background: var(--accent); }
 .map__label { position: absolute; left: 0.75rem; top: -0.6rem; font-size: var(--step-small); line-height: 1.2; white-space: nowrap; color: #fff; }
 .map__label b { font-weight: 700; }
-.map__pin--edirne .map__label { left: -0.375rem; top: auto; bottom: 0.7rem; }
-.map__pin--istanbul .map__label { left: -0.375rem; top: 0.75rem; }
 .map__pin--trabzon .map__label { left: 0; top: 1rem; transform: translateX(-50%); }
 .map__cap { margin-top: 0.9rem; font-size: var(--step-small); color: var(--on-dark-muted); }
 @media (min-width: 48em) {
@@ -362,10 +398,10 @@ html:not(.js) .hero__controls { display: none; }
 .ref--idx .ref__pic { aspect-ratio: 16 / 9; }
 .ref__name { margin-top: 1rem; font-size: var(--step-lead); font-weight: 600; line-height: 1.2; color: #fff; }
 .ref--idx .ref__name { margin-top: 0.75rem; font-size: var(--step-body); line-height: 1.25; }
-.ref__sub { margin-top: 0.15rem; }
+.ref__sub { margin-top: 0.15rem; font-size: var(--step-small); }
 .ref--idx .ref__sub { font-size: var(--step-small); }
 .ref__meta { margin-top: 0.4rem; font-size: var(--step-small); font-weight: 600; color: #fff; }
-.ref__scope { margin-top: 0.35rem; max-width: 52ch; font-size: 1rem; line-height: 1.45; color: var(--on-dark-muted); }
+.ref__scope { margin-top: 0.35rem; max-width: 52ch; font-size: var(--step-small); line-height: 1.5; color: var(--on-dark-muted); }
 @media (hover: hover) { .ref:hover .ref__pic img { transform: scale(1.04); } }
 /* telefon: ilk iki referans tam genişlikte, kalanlar küçük fotoğraflı satır */
 @media (max-width: 39.99em) {
@@ -729,9 +765,6 @@ html:not(.js) .hero__controls { display: none; }
   .js .map[data-reveal].is-in .map__dot { opacity: 1; transform: none; transition: opacity 0.4s ease calc(0.45s + var(--n, 0) * 0.12s), transform 0.6s var(--ease) calc(0.45s + var(--n, 0) * 0.12s); }
   .js .map[data-reveal] .map__label { opacity: 0; }
   .js .map[data-reveal].is-in .map__label { opacity: 1; transition: opacity 0.5s ease calc(0.7s + var(--n, 0) * 0.12s); }
-  .map__pin--istanbul { --n: 1; }
-  .map__pin--trabzon { --n: 2; }
-  .map__pin--rize { --n: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
