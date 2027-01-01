@@ -587,7 +587,7 @@ html:not(.js) .hero__controls { display: none; }
 .pos-vrv-klima-sistemleri img, img.pos-vrv-klima-sistemleri { object-position: 50% 55%; }
 .pos-isi-pompasi img, img.pos-isi-pompasi { object-position: 66% 50%; }
 .pos-isitma-sogutma img, img.pos-isitma-sogutma { object-position: 50% 48%; }
-.pos-dogalgaz-tesisati img, img.pos-dogalgaz-tesisati { object-position: 50% 55%; }
+.pos-dogalgaz-tesisati img, img.pos-dogalgaz-tesisati { object-position: 50% 12%; }
 .pos-elektrik-tesisati img, img.pos-elektrik-tesisati { object-position: 40% 40%; }
 .pos-yangin-tesisati img, img.pos-yangin-tesisati { object-position: 50% 62%; }
 .pos-havalandirma img, img.pos-havalandirma { object-position: 50% 45%; }
@@ -773,3 +773,53 @@ html:not(.js) .hero__controls { display: none; }
 }
 
 .nobr { white-space: nowrap; }
+
+/* ---------- ana ekranın hemen altı: kombi, klima, hava temizleme ---------- */
+.pos-kombi img, img.pos-kombi { object-position: 88% 50%; }
+.pos-klima img, img.pos-klima { object-position: 50% 50%; }
+.pos-hava-temizleme img, img.pos-hava-temizleme { object-position: 62% 12%; }
+.prods { padding-block: clamp(1.25rem, 2.4vw, 2rem); background: var(--bg); }
+.prods__list { display: grid; gap: var(--gap); }
+.prods__list > li { min-width: 0; }
+.prod { display: grid; grid-template-columns: 40% minmax(0, 1fr); height: 100%; background: var(--stone); color: var(--ink); text-decoration: none; transition: background-color 0.3s ease, color 0.3s ease; }
+.prod__pic { display: block; overflow: hidden; min-height: 8.5rem; }
+.prod__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.prod__text { display: grid; align-content: center; gap: 0.4rem; padding: 1rem clamp(1rem, 1.6vw, 1.5rem); }
+.prod__name { display: flex; align-items: center; gap: 0.5rem; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.prod__name .icon { flex: none; color: var(--accent); transition: transform 0.3s var(--ease); }
+.prod__short { font-size: var(--step-small); line-height: 1.4; }
+.prod:active { transform: scale(0.99); }
+@media (hover: hover) {
+  .prod:hover { background: var(--ink); color: #fff; }
+  .prod:hover .prod__pic img { transform: scale(1.05); }
+  .prod:hover .prod__name .icon { transform: translateX(4px); }
+}
+@media (min-width: 48em) {
+  .prods__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prod { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .prod__pic { aspect-ratio: 2 / 1; min-height: 0; }
+  .prod__text { align-content: start; }
+  .prod__pic .pos-hava-temizleme { object-position: 62% 0; }
+}
+
+/* ---------- alan sayfaları: Daikin ürün grupları ---------- */
+.pset + .pset { margin-top: clamp(2.5rem, 4.5vw, 4rem); }
+.pset__title { margin-bottom: 1.25rem; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.plist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); }
+.pitem { padding: 1.1rem 0 1.5rem; border-top: 2px solid var(--ink); }
+.pitem__name { margin: 0; font-size: var(--step-lead); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.pitem__name a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.pitem__name .icon { flex: none; width: 1.1rem; height: 1.1rem; color: var(--accent); transition: transform 0.3s var(--ease); }
+.pitem p { max-width: 46ch; color: var(--muted); }
+@media (hover: hover) {
+  .pitem__name a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .pitem__name a:hover .icon { transform: translateX(4px); }
+}
+@media (min-width: 40em) { .plist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .plist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pcap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.pcap__title { font-weight: 700; }
+.pcap ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pcap a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+@media (hover: hover) { .pcap a:hover { background: var(--ink); color: #fff; } }
+.pgroup__note { max-width: 70ch; margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step-small); color: var(--muted); }
