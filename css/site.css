@@ -775,9 +775,6 @@ html:not(.js) .hero__controls { display: none; }
 .nobr { white-space: nowrap; }
 
 /* ---------- ana ekranın hemen altı: kombi, klima, hava temizleme ---------- */
-.pos-kombi img, img.pos-kombi { object-position: 88% 50%; }
-.pos-klima img, img.pos-klima { object-position: 50% 50%; }
-.pos-hava-temizleme img, img.pos-hava-temizleme { object-position: 62% 12%; }
 .prods { padding-block: clamp(1.25rem, 2.4vw, 2rem); background: var(--bg); }
 .prods__list { display: grid; gap: var(--gap); }
 .prods__list > li { min-width: 0; }
@@ -799,27 +796,34 @@ html:not(.js) .hero__controls { display: none; }
   .prod { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .prod__pic { aspect-ratio: 2 / 1; min-height: 0; }
   .prod__text { align-content: start; }
-  .prod__pic .pos-hava-temizleme { object-position: 62% 0; }
 }
 
 /* ---------- alan sayfaları: Daikin ürün grupları ---------- */
 .pset + .pset { margin-top: clamp(2.5rem, 4.5vw, 4rem); }
 .pset__title { margin-bottom: 1.25rem; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.plist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); }
-.pitem { padding: 1.1rem 0 1.5rem; border-top: 2px solid var(--ink); }
-.pitem__name { margin: 0; font-size: var(--step-lead); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-.pitem__name a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
-.pitem__name .icon { flex: none; width: 1.1rem; height: 1.1rem; color: var(--accent); transition: transform 0.3s var(--ease); }
+.plist { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 2.75rem) var(--gap); }
+.pitem { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1rem; align-content: start; }
+.pitem__pic { align-self: start; background: #fff; }
+.pitem__pic img { display: block; width: 100%; height: auto; }
+.pitem__name { margin: 0 0 0.35rem; font-size: var(--step-lead); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
 .pitem p { max-width: 46ch; color: var(--muted); }
-@media (hover: hover) {
-  .pitem__name a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
-  .pitem__name a:hover .icon { transform: translateX(4px); }
-}
+.pitem__list { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.pitem__list li { padding: 0.5rem 0; border-bottom: 1px solid var(--line, rgb(0 0 0 / 0.14)); font-size: var(--step-small); line-height: 1.45; }
+@media (min-width: 40em) { .pitem { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 40em) { .plist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64em) { .plist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64em) {
+  .plist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plist--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 48em) {
+  .plist--1 { grid-template-columns: minmax(0, 1fr); }
+  .plist--1 .pitem { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 1rem var(--gap); }
+  .plist--1 .pitem__pic { grid-row: 1 / span 2; }
+  .plist--1 .pitem__list { grid-column: 2; }
+}
+.nobr { white-space: nowrap; }
 .pcap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .pcap__title { font-weight: 700; }
 .pcap ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pcap a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
-@media (hover: hover) { .pcap a:hover { background: var(--ink); color: #fff; } }
+.pcap li { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; background: var(--bg); font-weight: 600; }
 .pgroup__note { max-width: 70ch; margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step-small); color: var(--muted); }
